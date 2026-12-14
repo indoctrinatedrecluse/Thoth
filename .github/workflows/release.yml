@@ -52,12 +52,12 @@ jobs:
       - name: Build NSIS Installer
         shell: pwsh
         run: |
-          $env:Path = "C:\Program Files (x86)\NSIS;$env:Path"
-          if (Get-Command makensis.exe -ErrorAction SilentlyContinue) {
-            makensis.exe "installer\thoth-installer.nsi"
-          } else {
-            Write-Host "makensis.exe not found on runner; skipping NSIS .exe build"
+          $env:Path = "C:\Program Files (x86)\NSIS;C:\Program Files\NSIS;$env:Path"
+          if (-not (Get-Command makensis.exe -ErrorAction SilentlyContinue)) {
+            choco install nsis -y --no-progress
+            $env:Path = "C:\Program Files (x86)\NSIS;C:\Program Files\NSIS;$env:Path"
           }
+          makensis.exe "installer\thoth-installer.nsi"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

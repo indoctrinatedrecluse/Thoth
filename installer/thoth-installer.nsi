@@ -87,7 +87,7 @@ SectionEnd
 
 Section /o "Pin to Taskbar" SecTaskbar
   ; Hidden PowerShell execution (no visible terminal window)
-  nsExec::ExecToStack 'powershell.exe -NoProfile -WindowStyle Hidden -Command "$shell = New-Object -ComObject Shell.Application; $folder = $shell.Namespace(\"$INSTDIR\"); $item = $folder.ParseName(\"${APP_EXE}\"); $verb = $item.Verbs() | Where-Object { $_.Name -replace \"&\",\"\" -match \"Pin to taskbar\" }; if ($verb) { $verb.DoIt() }"'
+  nsExec::ExecToStack 'powershell.exe -NoProfile -WindowStyle Hidden -Command "$$shell = New-Object -ComObject Shell.Application; $$folder = $$shell.Namespace(\"$INSTDIR\"); $$item = $$folder.ParseName(\"${APP_EXE}\"); $$verb = $$item.Verbs() | Where-Object { $$_.Name -replace \"&\",\"\" -match \"Pin to taskbar\" }; if ($$verb) { $$verb.DoIt() }"'
   Pop $0
   Pop $1
 SectionEnd
