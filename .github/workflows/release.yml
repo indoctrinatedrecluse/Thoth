@@ -13,12 +13,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -88,10 +88,14 @@ jobs:
           makensis.exe "installer\thoth-installer.nsi"
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/Thoth-IDE-Setup-*.exe
-            dist/Thoth-IDE-Portable-*.zip
-          generate_release_notes: true
-          draft: false
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release delete $tag --yes 2>$null
+          gh release create $tag `
+            "dist/Thoth-IDE-Setup-0.1.0.exe" `
+            "dist/Thoth-IDE-Portable-$tag.zip" `
+            --title "Thoth IDE $tag" `
+            --generate-notes
