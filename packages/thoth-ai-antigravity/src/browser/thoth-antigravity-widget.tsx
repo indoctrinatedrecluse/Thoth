@@ -18,9 +18,10 @@ import {
 } from '@thoth/ai-core/lib/common/ai-types';
 import { buildContextHistoryWindow } from '@thoth/ai-core/lib/common/chat-history-limits';
 import {
-    PendingCommandPrompt,
-    ThothChatShell
+    ThothChatShell,
+    PendingCommandPrompt
 } from '@thoth/ai-core/lib/browser/thoth-chat-shell';
+import { ThothNotificationsEngine } from '@thoth/notifications/lib/browser/thoth-notifications-engine';
 import {
     AgyStatusResult,
     AntigravityBackendService
@@ -55,9 +56,13 @@ export class ThothAntigravityWidget extends ReactWidget {
     @inject(MessageService)
     protected readonly messages: MessageService;
 
+    @inject(ThothNotificationsEngine)
+    protected readonly notifications: ThothNotificationsEngine;
+
     private status: AgyStatusResult = { state: 'not-installed', message: 'Checking agy acp...' };
     private installing = false;
     private installLog = '';
+    private guideMinimized = false;
 
     private mode: 'default' | 'auto' = 'default';
     private selectedModel = 'agy-acp:default';
@@ -157,6 +162,17 @@ export class ThothAntigravityWidget extends ReactWidget {
 
     async refreshStatus(): Promise<void> {
         this.status = await this.agyBackend.checkStatus();
+        if (this.status.rememberedPathMissing && this.status.missingRememberedPath) {
+            this.notifications.notify({
+                title: 'Antigravity Executable Not Found',
+                detail: this.status.executablePath
+                    ? `agy acp exe was not found at remembered location (${this.status.missingRememberedPath}). Auto-detected and remembered ${this.status.executablePath} instead.`
+                    : `agy acp exe was not found at remembered location (${this.status.missingRememberedPath}). Reverted to auto-checks; select the executable manually or auto-install.`,
+                severity: 'warning',
+                source: 'Antigravity ACP',
+                stickyKey: 'antigravity-missing-remembered-exe'
+            });
+        }
         this.update();
     }
 
@@ -389,15 +405,28 @@ export class ThothAntigravityWidget extends ReactWidget {
 
                     {this.status.state === 'not-logged-in' && (
                         <div className="thoth-agy-guide">
-                            <h4>Sign in with your Google Account</h4>
-                            <p>
-                                Detected <code>{this.status.executablePath}</code>. To use Antigravity ACP with your personal or business Google account (Google AI Pro / Ultra / Antigravity plan):
-                            </p>
-                            <ol>
-                                <li>Click <strong>Launch Login in Terminal</strong> below (or run <code>agy auth login</code>).</li>
-                                <li>Complete the browser OAuth flow with your subscribed Google account.</li>
-                                <li>Return here and click <strong>Refresh Status</strong>.</li>
-                            </ol>
+                            <button
+                                type="button"
+                                className="thoth-agy-guide-toggle"
+                                onClick={() => {
+                                    this.guideMinimized = !this.guideMinimized;
+                                    this.update();
+                                }}
+                            >
+                                <span>{this.guideMinimized ? '▶' : '▼'} Manual CLI Login Guide (Personal / Business Google Account)</span>
+                            </button>
+                            {!this.guideMinimized && (
+                                <div className="thoth-agy-guide-body">
+                                    <p>
+                                        Detected <code>{this.status.executablePath}</code>. Authentication cannot be automated — sign in manually via the CLI using your <strong>personal or business Google account</strong> that holds your Antigravity subscription (Google AI Pro / Ultra / Enterprise):
+                                    </p>
+                                    <ol>
+                                        <li>Click <strong>Launch Login in Terminal</strong> below (or run <code>agy auth login</code> in any terminal).</li>
+                                        <li>Complete the browser OAuth flow with your subscribed personal or business Google account.</li>
+                                        <li>Return here and click <strong>Refresh Status</strong> to unlock the Antigravity chat interface.</li>
+                                    </ol>
+                                </div>
+                            )}
                             <div className="thoth-agy-actions">
                                 <button
                                     type="button"
@@ -412,6 +441,29 @@ export class ThothAntigravityWidget extends ReactWidget {
                                     }}
                                 >
                                     Launch Login in Terminal
+                                </button>
+                                <button
+                                    type="button"
+                                    className="theia-button secondary"
+                                    onClick={async () => {
+                                        const selected = await this.fileDialogService.showOpenDialog({
+                                            title: 'Select agy Executable',
+                                            canSelectFiles: true,
+                                            canSelectFolders: false,
+                                            canSelectMany: false
+                                        });
+                                        if (!selected) {
+                                            return;
+                                        }
+                                        const res = await this.agyBackend.validateAndSetExecutable(selected.path.fsPath());
+                                        this.status = res;
+                                        if (res.state === 'not-installed') {
+                                            this.messages.error(res.message);
+                                        }
+                                        this.update();
+                                    }}
+                                >
+                                    Change agy Executable...
                                 </button>
                             </div>
                         </div>

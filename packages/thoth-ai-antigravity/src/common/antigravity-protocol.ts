@@ -11,6 +11,8 @@ export interface AgyStatusResult {
     readonly version?: string;
     readonly authInfo?: string;
     readonly message: string;
+    readonly rememberedPathMissing?: boolean;
+    readonly missingRememberedPath?: string;
 }
 
 export interface AgyInstallResult {

@@ -46,40 +46,57 @@ export class AntigravityBackendServiceImpl implements AntigravityBackendService 
 
     async checkStatus(): Promise<AgyStatusResult> {
         const savedPath = await this.secretStore.getSecret(AGY_EXE_KEY);
-        const candidates: string[] = [];
-        if (savedPath) {
-            candidates.push(savedPath);
-        }
-        const pathExe = this.findAgyOnPath();
-        if (pathExe && !candidates.includes(pathExe)) {
-            candidates.push(pathExe);
-        }
+        let rememberedPathMissing = false;
+        let missingRememberedPath: string | undefined;
 
-        for (const candidate of candidates) {
-            const check = await this.probeAgyExecutable(candidate);
-            if (check.valid) {
-                if (!check.loggedIn) {
+        if (savedPath) {
+            if (fs.existsSync(savedPath)) {
+                const savedCheck = await this.probeAgyExecutable(savedPath);
+                if (savedCheck.valid) {
                     return {
-                        state: 'not-logged-in',
-                        executablePath: candidate,
-                        version: check.version,
-                        authInfo: check.authInfo,
-                        message: 'agy is installed, but Google account authentication is required.'
+                        state: savedCheck.loggedIn ? 'ready' : 'not-logged-in',
+                        executablePath: savedPath,
+                        version: savedCheck.version,
+                        authInfo: savedCheck.authInfo,
+                        message: savedCheck.loggedIn
+                            ? 'Antigravity ACP is ready.'
+                            : 'agy is installed, but Google account authentication is required.'
                     };
                 }
+            }
+            // Remembered path no longer exists or is invalid: clear it and revert to auto-check
+            rememberedPathMissing = true;
+            missingRememberedPath = savedPath;
+            await this.secretStore.setSecret(AGY_EXE_KEY, '');
+        }
+
+        const pathExe = this.findAgyOnPath();
+        if (pathExe) {
+            const pathCheck = await this.probeAgyExecutable(pathExe);
+            if (pathCheck.valid) {
+                // Remember the auto-detected path
+                await this.secretStore.setSecret(AGY_EXE_KEY, pathExe);
                 return {
-                    state: 'ready',
-                    executablePath: candidate,
-                    version: check.version,
-                    authInfo: check.authInfo,
-                    message: 'Antigravity ACP is ready.'
+                    state: pathCheck.loggedIn ? 'ready' : 'not-logged-in',
+                    executablePath: pathExe,
+                    version: pathCheck.version,
+                    authInfo: pathCheck.authInfo,
+                    message: pathCheck.loggedIn
+                        ? 'Antigravity ACP is ready.'
+                        : 'agy is installed, but Google account authentication is required.',
+                    rememberedPathMissing,
+                    missingRememberedPath
                 };
             }
         }
 
         return {
             state: 'not-installed',
-            message: 'agy CLI was not found on PATH or configured manually.'
+            message: rememberedPathMissing
+                ? `Remembered agy executable was not found at "${missingRememberedPath}". Reverted to auto-checks; agy CLI was not found on PATH.`
+                : 'agy CLI was not found on PATH or configured manually.',
+            rememberedPathMissing,
+            missingRememberedPath
         };
     }
 

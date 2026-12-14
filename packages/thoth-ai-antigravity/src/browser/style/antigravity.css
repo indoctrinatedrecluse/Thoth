@@ -39,6 +39,24 @@
     background: rgba(45, 212, 191, 0.08);
     border: 1px solid rgba(45, 212, 191, 0.28);
     font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-agy-guide-toggle {
+    background: transparent;
+    border: none;
+    padding: 0;
+    text-align: left;
+    color: #2dd4bf;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.thoth-agy-guide-body p {
+    margin: 4px 0;
 }
 
 .thoth-agy-guide h4 {
@@ -47,7 +65,7 @@
 }
 
 .thoth-agy-guide ol {
-    margin: 6px 0 10px 0;
+    margin: 6px 0 4px 0;
     padding-left: 18px;
     line-height: 1.5;
 }
