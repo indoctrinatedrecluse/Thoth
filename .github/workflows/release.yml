@@ -22,11 +22,7 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        shell: pwsh
-        run: |
-          npm ci --ignore-scripts
-          node node_modules/electron/install.js
-          npm rebuild @theia/ffmpeg
+        run: npm ci
 
       - name: Build workspace packages
         run: npm run build:packages
