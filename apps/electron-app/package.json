@@ -33,6 +33,7 @@
     "@thoth/ai-core": "0.1.0",
     "@thoth/editor-qol": "0.1.0",
     "@thoth/ext-functional": "0.1.0",
+    "@thoth/ext-ide-pro": "0.1.0",
     "@thoth/ext-ui": "0.1.0",
     "@thoth/extension-manager": "0.1.0",
     "@thoth/git-studio": "0.1.0",

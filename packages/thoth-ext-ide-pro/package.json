@@ -1,0 +1,26 @@
+{
+  "name": "@thoth/ext-ide-pro",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Industry-grade Java & JS IDE extensions: Dependency Inspector, JVM/Node Process Monitor, Call/Import Constellation Graph, and Live Memory Sparklines",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/ide-pro-protocol.js",
+  "types": "lib/common/ide-pro-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ext-ide-pro-frontend-module",
+      "backend": "lib/node/thoth-ext-ide-pro-backend-module"
+    }
+  ]
+}

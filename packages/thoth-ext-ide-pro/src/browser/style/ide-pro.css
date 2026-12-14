@@ -1,0 +1,115 @@
+.thoth-idepro-root {
+    padding: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--theia-foreground);
+    overflow: hidden;
+}
+
+.thoth-idepro-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    padding-bottom: 6px;
+}
+
+.thoth-idepro-tab {
+    background: transparent;
+    color: var(--theia-foreground);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-idepro-tab.is-active {
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-idepro-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.thoth-idepro-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--thoth-gold, #d4af37);
+}
+
+.thoth-idepro-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.thoth-idepro-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.thoth-idepro-card {
+    padding: 8px;
+    border-radius: 6px;
+    background: #121828;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    font-size: 11px;
+}
+
+.thoth-idepro-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.thoth-idepro-sub {
+    opacity: 0.75;
+    margin-top: 2px;
+}
+
+.thoth-idepro-pre {
+    background: #080a10;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    max-height: 200px;
+    overflow: auto;
+    margin-top: 8px;
+}
+
+.thoth-constellation-svg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    background: #080a10;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    border-radius: 8px;
+}
+
+.thoth-constellation-node {
+    cursor: pointer;
+}
+
+.thoth-sparkline-svg {
+    background: #080a10;
+    border-radius: 4px;
+    border: 1px solid rgba(45, 212, 191, 0.25);
+}
+
+.thoth-idepro-empty {
+    font-size: 12px;
+    opacity: 0.75;
+}

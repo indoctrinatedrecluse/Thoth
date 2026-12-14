@@ -76,6 +76,18 @@ const THOTH_DOCS: DocTopic[] = [
         ]
     },
     {
+        id: 'ide-pro',
+        title: 'Java & JS Pro Inspector (Dependencies, Processes, Constellation & Sparklines)',
+        category: 'Java & JS IDE',
+        summary: 'Real dependency inspection, JVM/Node process monitor, interactive call/import constellation graph, and live memory sparklines.',
+        details: [
+            'Open Panel: View -> Java & JS Pro Inspector or Command Palette (Thoth: Open Dependency Inspector / JVM & Node Processes / Call & Import Constellation / Live Memory Sparklines)',
+            'Dependencies (Free): Parses package.json, pom.xml, and build.gradle(.kts) and runs npm outdated / mvn dependency:tree.',
+            'JVM & Node Processes (Free): Lists active jps -l / Node processes with RSS memory and Terminate control.',
+            'Call/Import Constellation & Memory Sparklines (Paid License): Interactive SVG import graph (click nodes to open files) and 2.5s live RSS memory telemetry.'
+        ]
+    },
+    {
         id: 'git-studio',
         title: 'Visual Git Studio',
         category: 'Version Control',
