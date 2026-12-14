@@ -6,6 +6,7 @@ import {
 } from '@theia/core/lib/browser';
 import { AboutDialog } from '@theia/core/lib/browser/about-dialog';
 import { ThothAboutDialog } from './thoth-about-dialog';
+import { ThothBackdropManager } from './thoth-backdrop-manager';
 import { ThothCanvasContribution } from './thoth-canvas-contribution';
 import { ThothCanvasWidget } from './thoth-canvas-widget';
 import '../../src/browser/style/thoth-obsidian-gold.css';
@@ -23,6 +24,7 @@ export default new ContainerModule((bind, _unbind, _isBound, rebind) => {
 
     rebind(AboutDialog).to(ThothAboutDialog).inSingletonScope();
 
+    bind(ThothBackdropManager).toSelf().inSingletonScope();
     bindViewContribution(bind, ThothCanvasContribution);
     bind(FrontendApplicationContribution).toService(ThothCanvasContribution);
     bind(ThothCanvasWidget).toSelf();

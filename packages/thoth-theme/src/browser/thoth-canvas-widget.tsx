@@ -3,6 +3,7 @@ import { inject, injectable, postConstruct } from '@theia/core/shared/inversify'
 import { CommandService } from '@theia/core/lib/common';
 import { ReactWidget } from '@theia/core/lib/browser/widgets';
 import { WorkspaceService } from '@theia/workspace/lib/browser';
+import { CanvasBgMode, ThothBackdropManager } from './thoth-backdrop-manager';
 
 interface Particle {
     x: number;
@@ -13,9 +14,6 @@ interface Particle {
     alpha: number;
     color: string;
 }
-
-type CanvasBgMode = 'particles' | 'still-gold' | 'video';
-const CANVAS_BG_MODE_KEY = 'thoth.canvasBgMode.v1';
 
 const RED_PARTICLE_COLORS = ['#ff3b30', '#ff4d4d', '#e11d48', '#ff6b4a'];
 const AMBER_GOLD_COLORS = ['#ffb000', '#ffd700', '#ff9500', '#ffe066'];
@@ -48,6 +46,9 @@ export class ThothCanvasWidget extends ReactWidget {
     @inject(WorkspaceService)
     protected readonly workspaceService: WorkspaceService;
 
+    @inject(ThothBackdropManager)
+    protected readonly backdropManager: ThothBackdropManager;
+
     @postConstruct()
     protected init(): void {
         this.id = ThothCanvasWidget.ID;
@@ -55,14 +56,13 @@ export class ThothCanvasWidget extends ReactWidget {
         this.title.caption = 'Thoth Sacred Canvas';
         this.title.closable = true;
         this.title.iconClass = 'codicon codicon-sparkle';
-        try {
-            const saved = window.localStorage.getItem(CANVAS_BG_MODE_KEY) as CanvasBgMode | null;
-            if (saved === 'particles' || saved === 'still-gold' || saved === 'video') {
-                this.bgMode = saved;
-            }
-        } catch {
-            // Ignore storage errors
-        }
+        this.bgMode = this.backdropManager.getMode();
+        this.toDispose.push(
+            this.backdropManager.onDidChangeMode.event(mode => {
+                this.bgMode = mode;
+                this.update();
+            })
+        );
         this.toDispose.push(
             this.workspaceService.onWorkspaceChanged(() => this.update())
         );
@@ -84,13 +84,9 @@ export class ThothCanvasWidget extends ReactWidget {
     }
 
     private setBgMode(mode: CanvasBgMode): void {
+        this.backdropManager.setMode(mode);
         this.bgMode = mode;
-        try {
-            window.localStorage.setItem(CANVAS_BG_MODE_KEY, mode);
-        } catch {
-            // Ignore
-        }
-        if (mode === 'video') {
+        if (mode === 'video' || mode === 'off') {
             this.stopLoop();
         } else {
             this.initParticles(130);

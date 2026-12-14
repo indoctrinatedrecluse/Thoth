@@ -12,6 +12,8 @@
 body.thoth-theme-active {
     --theia-editor-background: var(--thoth-obsidian);
     --theia-sideBar-background: var(--thoth-lapis);
+    --theia-sideBar-foreground: #e5dcc5;
+    --theia-foreground: #f4ebd0;
     --theia-activityBar-background: #080a10;
     --theia-statusBar-background: #0e1320;
     --theia-statusBar-foreground: var(--thoth-papyrus);
@@ -218,4 +220,31 @@ body.thoth-theme-active ::-webkit-scrollbar-thumb:hover {
     display: flex;
     gap: 6px;
     margin-top: 8px;
+}
+
+/* Persistent global backdrop visible behind/over open files without blocking input */
+.thoth-global-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    overflow: hidden;
+}
+
+.thoth-global-backdrop-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.24;
+    mix-blend-mode: screen;
+}
+
+.thoth-global-backdrop-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.85;
 }
