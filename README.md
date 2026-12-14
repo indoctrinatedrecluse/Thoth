@@ -1,23 +1,21 @@
 # 🪶 Thoth IDE
 
-> **An industry-grade Java IDE forged with exuberant Egyptian & Thoth-inspired mythological theming.**
+> **An industry-grade Java & polyglot IDE forged with exuberant Egyptian & Thoth-inspired mythological theming.**
 
-![Eclipse Theia](https://img.shields.io/badge/Eclipse%20Theia-IDE%20Platform-007ACC?style=for-the-badge&logo=eclipseide&logoColor=white)
+![Eclipse Theia](https://img.shields.io/badge/Eclipse%20Theia-1.78-007ACC?style=for-the-badge&logo=eclipseide&logoColor=white)
 ![Electron](https://img.shields.io/badge/Electron-Desktop%20Shell-47848F?style=for-the-badge&logo=electron&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![React](https://img.shields.io/badge/React-UI%20Layer-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Monaco Editor](https://img.shields.io/badge/Monaco-Code%20Editor-1E1E1E?style=for-the-badge)
-![Java](https://img.shields.io/badge/Java-Eclipse%20JDT.LS-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![WebGL](https://img.shields.io/badge/WebGL%20%2F%20Three.js-Shader%20FX-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![Open VSX](https://img.shields.io/badge/Open%20VSX-Extensions-C160EF?style=for-the-badge)
+![Vercel AI SDK](https://img.shields.io/badge/Vercel%20AI%20SDK-7.x-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Java](https://img.shields.io/badge/Java-JDK%20%2F%20Maven%20%2F%20Gradle-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Licensor](https://img.shields.io/badge/Licensor-HWID%20%26%20Gating-D4AF37?style=for-the-badge)
 
 ---
 
 ## 📜 Project Brief
 
-**Thoth IDE** combines full-featured, production-grade Java development tooling with a bold, theatrical visual identity inspired by **Thoth** (Egyptian deity of wisdom, writing, and knowledge). Instead of a sterile dark-gray editor, Thoth embraces **gold-on-obsidian palettes, animated WebGL shaders, reactive build/debug effects, custom iconography, and mythological UI metaphors**—without sacrificing typing responsiveness, refactoring power, or debugger depth.
-
-> **Development Focus:** Thoth is being engineered as a **rock-solid, industry-grade text editor first** (unified Command Palette, workspace-wide search & replace, multi-pane resizing, ConPTY terminal, and QoL text/layout tools). **Language support and syntax highlighting** (via Eclipse JDT.LS, `java-debug`, and Open VSX plugins) are planned for the upcoming **Extensions & Extension Manager** phase.
+**Thoth IDE** combines full-featured Java and polyglot development tooling with a bold visual identity inspired by **Thoth** (Egyptian deity of wisdom, writing, and knowledge). Built on a 19-package modular Eclipse Theia & Electron monorepo, Thoth pairs **Obsidian & Gold themes, hardware-decoded video/particle canvases, and custom Crane/Ibis branding** with an industry-grade editor, **ConPTY** terminal, **Visual Git Studio**, **Java/Maven/Gradle Build/Run/Debug**, **13+ built-in language extensions**, **20 functional & UI extensions**, **BYOK AI Chat + Antigravity (`agy acp`)**, **Licensor HWID licensing**, and a built-in **Auto-Updater**.
 
 ---
 
@@ -25,18 +23,20 @@
 
 | Layer | Technologies | Purpose |
 | :--- | :--- | :--- |
-| 🖥️ **App Shell** | **Electron** (`@theia/electron`) | Cross-platform native desktop container, OS menus, windowing |
-| 🧩 **IDE Platform** | **Eclipse Theia** + **InversifyJS** + **Lumino** | Modular workbench, DI container, dockable panels, terminals, Git |
-| ✍️ **Editor** | **Monaco Editor** | High-performance code editing, IntelliSense, inline diagnostics |
-| 🎨 **Visuals & FX** | **React** + **CSS/SVG** + **WebGL / Three.js** | Custom widgets, animated shaders, particle & status effects |
-| ☕ **Java Engine** | **`eclipse.jdt.ls`** + **`java-debug`** + **`vscode-java-test`** | LSP intelligence, refactoring, JDI debugging, JUnit/TestNG, Maven/Gradle |
-| 🔌 **Extensions** | **Thoth Extension Manager** + **Open VSX** (`.vsix`) | Unified lifecycle management for UI, theme, and language extensions |
+| 🖥️ **App Shell** | **Electron** (`@theia/electron`) + **NSIS** | Cross-platform native desktop container, custom Windows installer & portable builds |
+| 🧩 **IDE Platform** | **Eclipse Theia 1.78** + **InversifyJS** + **Lumino** | Modular workbench, DI container, dockable/resizable panes, `node-pty` ConPTY terminal |
+| ✍️ **Editor & QoL** | **Monaco Editor** + **`@thoth/editor-qol`** | Search & replace, Quick Open, Command Palette, Zen mode, line transforms, Help modals |
+| 🎨 **Visuals & FX** | **React 19** + **CSS/SVG** + **HTML5 Video / Canvas** | Obsidian/Gold/Lapis/Papyrus themes, low-RAM looping video/particle canvas, 10 UI extensions |
+| ☕ **Java & Git** | **`@thoth/java-ide`** + **`@thoth/git-studio`** | Maven/Gradle/`javac` build/run/JDWP debug, M/A/D staging, diffs, SVG commit tree, `gh` workflows |
+| 🌐 **Languages** | **Monarch + Snippets** (`@thoth/lang-*`) | Java, JS/TS, C/C++, Python, Rust, Go, Markdown (+ Live Preview), Kotlin, Scala, Zig, SQL, YAML, Shell |
+| 🤖 **AI / LLM** | **Vercel AI SDK (`ai`)** + **`agy acp`** | BYOK streaming chat (Gemini, OpenAI, Claude, DeepSeek, OpenRouter, Ollama) & Antigravity ACP client |
+| 🔌 **Extensions & Auth** | **`@thoth/extension-manager`** + **Licensor** + **Auto-Updater** | Conflict Resolution, PATH Compiler Detection, AES-256-GCM Registry licensing, GitHub Releases updater |
 
 ---
 
-## 🏛️ Planned Modular Architecture
+## 🏛️ Modular Architecture
 
-Thoth is structured as a **modular monorepo** where core workbench capabilities, visual/shader systems, and language tooling are decoupled. A dedicated **Thoth Extension Manager** sits at the center to discover, load, enable/disable, and isolate both internal **UI/Theme extensions** and external **Language/Tooling extensions** (`.vsix` via Open VSX).
+Thoth is structured as a **19-package npm workspaces monorepo** (`packages/*`, `apps/electron-app`). A central **Thoth Extension Manager** orchestrates dynamic extension registration, **Conflict Resolution**, **OS PATH Compiler Detection**, and **Licensor** entitlement gating (live, without reloads).
 
 ### System Component Diagram (UML)
 
@@ -45,45 +45,47 @@ flowchart TB
     subgraph Shell["🖥️ Electron Desktop Shell"]
         Main["Electron Main Process"]
         Renderer["Renderer Process (Chromium)"]
+        Updater["🔄 @thoth/updater\n(GitHub Releases + NSIS)"]
     end
 
     subgraph Workbench["🏛️ Eclipse Theia Workbench (InversifyJS DI)"]
-        Core["@theia/core & Lumino Shell"]
-        Monaco["@theia/monaco Editor"]
-        ExtMgr["🔌 Thoth Extension Manager\n(UI + Language Orchestrator)"]
+        Core["@theia/core, Monaco & Lumino"]
+        Qol["@thoth/editor-qol & ConPTY Terminal"]
+        ExtMgr["🔌 @thoth/extension-manager\n(Registry, Conflict Engine, Compiler Engine, Licensor Gate)"]
     end
 
-    subgraph UIExts["🎨 UI & Mythos Extensions"]
-        Theme["@thoth/theme-obsidian-gold"]
-        Shaders["@thoth/shader-fx (WebGL / Three.js)"]
-        MythWidgets["@thoth/widgets-mythos\n(Scales Status, Splash, Call Graph)"]
+    subgraph PaidExts["🎨 UI, Studios & AI (Paid-Gated UI / Studios)"]
+        UIExts["@thoth/theme-obsidian-gold & @thoth/ext-ui (10 UI Exts)"]
+        GitStudio["@thoth/git-studio (SVG Tree, M/A/D, Workflows)"]
+        AI["@thoth/ai-chat (Vercel AI SDK) & @thoth/ai-antigravity (agy acp)"]
     end
 
-    subgraph LangExts["☕ Language & Build Extensions (.vsix / LSP / DAP)"]
-        JDT["eclipse.jdt.ls (LSP)"]
-        JDebug["java-debug (DAP)"]
-        JTest["vscode-java-test"]
-        Build["Maven / Gradle Tooling"]
+    subgraph FreeExts["☕ Languages & Core Dev Tools (Always Unlocked)"]
+        Langs["@thoth/lang-* (Java, JS/TS, C/C++, Py, Rust, Go, MD, Kotlin, Scala, Zig, SQL, YAML, Shell)"]
+        JavaIDE["@thoth/java-ide (Maven / Gradle / javac / JDWP)"]
+        FuncExts["@thoth/ext-functional (10 Functional Tools)"]
     end
 
-    subgraph Runtime["⚙️ OS & JVM Processes"]
-        JRE["Bundled / Target JRE"]
-        OpenVSX["Open VSX Registry"]
+    subgraph Backend["⚙️ Node.js Backend & OS Services"]
+        Registry["Windows Registry (HKCU\\Software\\ThothIDE)\nAES-256-GCM Secrets & License"]
+        Licensor["Licensor Cloud API (HWID)"]
+        Toolchains["OS PATH Compilers & Git / gh"]
     end
 
     Main <--> Renderer
     Renderer --> Core
-    Core --> Monaco
+    Core --> Qol
     Core <--> ExtMgr
+    Main --> Updater
 
-    ExtMgr -->|Manages Lifecycle| UIExts
-    ExtMgr -->|Manages & Isolates| LangExts
-    ExtMgr <-->|Fetch / Update| OpenVSX
-
-    UIExts -->|Hooks & Overlays| Core
-    UIExts -->|Decorations & Themes| Monaco
-
-    LangExts -->|LSP / DAP over JSON-RPC| JRE
+    ExtMgr -->|Live Gating & Lifecycle| PaidExts
+    ExtMgr -->|Manages & Probes| FreeExts
+    ExtMgr <-->|Encrypted Lease| Registry
+    ExtMgr <-->|Activate / Validate| Licensor
+    ExtMgr <-->|Scan PATH| Toolchains
+    AI <-->|Encrypted API Keys| Registry
+    JavaIDE <--> Toolchains
+    GitStudio <--> Toolchains
 ```
 
 ### Extension Manager Lifecycle (UML Sequence)
@@ -93,18 +95,17 @@ sequenceDiagram
     autonumber
     participant Boot as 🚀 Thoth Boot
     participant Mgr as 🔌 Extension Manager
-    participant UI as 🎨 UI Extensions
-    participant Lang as ☕ Java / Language Exts
-    participant JDT as ⚙️ eclipse.jdt.ls (JVM)
+    participant Lic as 🔐 Licensor / Registry
+    participant Eng as ⚙️ Conflict & Compiler Engines
+    participant Exts as 🧩 UI, Language & Studio Exts
 
-    Boot->>Mgr: Initialize Registry & Manifests
-    Mgr->>UI: Load & Activate Theme + Shader FX
-    UI-->>Boot: Apply Obsidian/Gold UI & Splash
-    Mgr->>Lang: Resolve Java Pack (.vsix) & JRE Path
-    Lang->>JDT: Spawn Language Server (LSP / DAP)
-    JDT-->>Lang: Workspace Indexed & Ready
-    Lang-->>Mgr: Emit Build/Diagnostic Events
-    Mgr-->>UI: Trigger Mythos FX (e.g., Clean Build Glow)
+    Boot->>Mgr: Collect ThothExtensionContribution Manifests
+    Mgr->>Lic: Validate HWID / Paid Key or 60-Day Trial
+    Lic-->>Mgr: Active Tier (TRIAL / USER / DEV / ADMIN / EXPIRED)
+    Mgr->>Eng: Scan OS PATH Compilers & Analyze Parser Conflicts
+    Eng-->>Mgr: Detected Toolchains & Resolved Winners
+    Mgr->>Exts: Activate Eligible Extensions (Languages Always Unlocked)
+    Exts-->>Boot: Ready (Live Re-Sync on License Change, No Reload)
 ```
 
 ---
@@ -112,4 +113,5 @@ sequenceDiagram
 ## 📂 Project Documentation
 
 * 📋 **[ROADMAP.md](ROADMAP.md)** — Planned milestones, feature backlog, and active development tracking.
-* 📝 **[CHANGELOG.md](CHANGELOG.md)** — Release history following [Keep a Changelog](https://keepachangelog.com/) (automated via GitHub Actions in future releases).
+* 📝 **[CHANGELOG.md](CHANGELOG.md)** — Release history following [Keep a Changelog](https://keepachangelog.com/) (automated via `.github/workflows/release.yml`).
+* 📜 **[LICENSE](LICENSE)** — Proprietary software license terms.
