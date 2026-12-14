@@ -3,6 +3,7 @@ import { inject, injectable, postConstruct } from '@theia/core/shared/inversify'
 import { MessageService } from '@theia/core/lib/common';
 import { URI } from '@theia/core/lib/common/uri';
 import { OpenerService } from '@theia/core/lib/browser';
+import { EditorManager } from '@theia/editor/lib/browser';
 import { ReactWidget } from '@theia/core/lib/browser/widgets';
 import { FileDialogService } from '@theia/filesystem/lib/browser';
 import { TerminalService } from '@theia/terminal/lib/browser/base/terminal-service';
@@ -47,6 +48,9 @@ export class ThothAntigravityWidget extends ReactWidget {
 
     @inject(OpenerService)
     protected readonly openerService: OpenerService;
+
+    @inject(EditorManager)
+    protected readonly editorManager: EditorManager;
 
     @inject(MessageService)
     protected readonly messages: MessageService;
@@ -110,7 +114,18 @@ export class ThothAntigravityWidget extends ReactWidget {
         } else {
             this.streamingTools.push(ev);
         }
+        if (ev.kind === 'write' && ev.status === 'success' && ev.filePath) {
+            void this.syncSavedEditorFile(ev.filePath);
+        }
         this.update();
+    }
+
+    private async syncSavedEditorFile(filePath: string): Promise<void> {
+        const targetUri = URI.fromFilePath(filePath).toString();
+        const openWidget = this.editorManager.all.find(w => w.editor.uri.toString() === targetUri);
+        if (openWidget) {
+            await openWidget.saveable.save();
+        }
     }
 
     handleCommandApprovalRequest(runId: string, approvalId: string, command: string): void {

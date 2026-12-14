@@ -12,26 +12,48 @@ function renderReleaseMarkdown(md: string): string {
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
-    return escaped
-        .split(/\r?\n/)
-        .map(line => {
-            if (/^###\s+/.test(line)) {
-                return `<h4>${line.replace(/^###\s+/, '')}</h4>`;
+    const lines = escaped.split(/\r?\n/);
+    const out: string[] = [];
+    let inList = false;
+
+    const closeList = () => {
+        if (inList) {
+            out.push('</ul>');
+            inList = false;
+        }
+    };
+
+    const inline = (s: string) =>
+        s
+            .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+
+    for (const line of lines) {
+        if (/^###\s+/.test(line)) {
+            closeList();
+            out.push(`<h4>${inline(line.replace(/^###\s+/, ''))}</h4>`);
+        } else if (/^##\s+/.test(line)) {
+            closeList();
+            out.push(`<h3>${inline(line.replace(/^##\s+/, ''))}</h3>`);
+        } else if (/^#\s+/.test(line)) {
+            closeList();
+            out.push(`<h2>${inline(line.replace(/^#\s+/, ''))}</h2>`);
+        } else if (/^\s*[-*]\s+/.test(line)) {
+            if (!inList) {
+                out.push('<ul>');
+                inList = true;
             }
-            if (/^##\s+/.test(line)) {
-                return `<h3>${line.replace(/^##\s+/, '')}</h3>`;
-            }
-            if (/^#\s+/.test(line)) {
-                return `<h2>${line.replace(/^#\s+/, '')}</h2>`;
-            }
-            if (/^\s*[-*]\s+/.test(line)) {
-                return `<li>${line.replace(/^\s*[-*]\s+/, '')}</li>`;
-            }
-            return `<p>${line
-                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-                .replace(/`([^`]+)`/g, '<code>$1</code>')}</p>`;
-        })
-        .join('\n');
+            out.push(`<li>${inline(line.replace(/^\s*[-*]\s+/, ''))}</li>`);
+        } else if (!line.trim()) {
+            closeList();
+        } else {
+            closeList();
+            out.push(`<p>${inline(line)}</p>`);
+        }
+    }
+    closeList();
+    return out.join('\n');
 }
 
 @injectable()

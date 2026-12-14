@@ -112,20 +112,24 @@ export class ThothToolsHubWidget extends ReactWidget {
     }
 
     async refreshActiveTab(): Promise<void> {
-        const ws = this.getWorkspacePath();
-        if (this.activeTab === 'tasks' && ws) {
-            this.tasks = await this.backend.discoverTasks(ws);
-        } else if (this.activeTab === 'todos' && ws) {
-            this.todos = await this.backend.scanTodos(ws);
-        } else if (this.activeTab === 'env' && ws) {
-            this.envEntries = await this.backend.inspectEnv(ws);
-        } else if (this.activeTab === 'tests' && ws) {
-            this.testSuites = await this.backend.discoverTests(ws);
-        } else if (this.activeTab === 'hex') {
-            const activePath = this.editorManager.currentEditor?.editor.uri.path.fsPath();
-            if (activePath) {
-                this.hashInfo = await this.backend.inspectFileHashes(activePath);
+        try {
+            const ws = this.getWorkspacePath();
+            if (this.activeTab === 'tasks' && ws) {
+                this.tasks = await this.backend.discoverTasks(ws);
+            } else if (this.activeTab === 'todos' && ws) {
+                this.todos = await this.backend.scanTodos(ws);
+            } else if (this.activeTab === 'env' && ws) {
+                this.envEntries = await this.backend.inspectEnv(ws);
+            } else if (this.activeTab === 'tests' && ws) {
+                this.testSuites = await this.backend.discoverTests(ws);
+            } else if (this.activeTab === 'hex') {
+                const activePath = this.editorManager.currentEditor?.editor.uri.path.fsPath();
+                if (activePath) {
+                    this.hashInfo = await this.backend.inspectFileHashes(activePath);
+                }
             }
+        } catch {
+            // Backend may still be initializing on startup
         }
         this.update();
     }

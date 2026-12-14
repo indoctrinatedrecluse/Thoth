@@ -36,18 +36,23 @@ jobs:
       - name: Prepare unpacked & portable artifacts
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Path "dist\win-unpacked" -Force | Out-Null
-          Copy-Item "apps\electron-app\lib\*" "dist\win-unpacked\" -Recurse -Force
-          New-Item -ItemType Directory -Path "dist\win-unpacked\backend\resources\icons" -Force | Out-Null
-          Copy-Item "apps\electron-app\resources\icons\*" "dist\win-unpacked\backend\resources\icons\" -Force
-          New-Item -ItemType Directory -Path "dist\win-unpacked\frontend\resources\media" -Force | Out-Null
-          Copy-Item "apps\electron-app\resources\media\*" "dist\win-unpacked\frontend\resources\media\" -Force
+          New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app" -Force | Out-Null
+          Copy-Item "node_modules\electron\dist\*" "dist\win-unpacked\" -Recurse -Force
+          if (Test-Path "dist\win-unpacked\electron.exe") {
+            Rename-Item "dist\win-unpacked\electron.exe" "Thoth IDE.exe" -Force
+          }
+          Copy-Item "apps\electron-app\package.json" "dist\win-unpacked\resources\app\" -Force
+          Copy-Item "apps\electron-app\lib" "dist\win-unpacked\resources\app\lib" -Recurse -Force
+          New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\lib\backend\resources\icons" -Force | Out-Null
+          Copy-Item "apps\electron-app\resources\icons\*" "dist\win-unpacked\resources\app\lib\backend\resources\icons\" -Force
+          New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\lib\frontend\resources\media" -Force | Out-Null
+          Copy-Item "apps\electron-app\resources\media\*" "dist\win-unpacked\resources\app\lib\frontend\resources\media\" -Force
           Compress-Archive -Path "dist\win-unpacked\*" -DestinationPath "dist\Thoth-IDE-Portable-${{ github.ref_name }}.zip" -Force
 
       - name: Build NSIS Installer
-        if: always()
         shell: pwsh
         run: |
+          $env:Path = "C:\Program Files (x86)\NSIS;$env:Path"
           if (Get-Command makensis.exe -ErrorAction SilentlyContinue) {
             makensis.exe "installer\thoth-installer.nsi"
           } else {

@@ -8,6 +8,7 @@
   "types": "lib/common/updater-protocol.d.ts",
   "scripts": {
     "build": "tsc",
+    "test": "node --test test/updater.test.mjs",
     "watch": "tsc -w",
     "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
   },

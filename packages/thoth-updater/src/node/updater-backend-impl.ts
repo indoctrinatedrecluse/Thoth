@@ -3,6 +3,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { spawn } from 'child_process';
 import { injectable } from '@theia/core/shared/inversify';
+import { compareSemver } from '../common/semver';
 import {
     CURRENT_APP_VERSION,
     ThothUpdaterBackendService,
@@ -67,8 +68,11 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
             };
 
             const latestVersion = (data.tag_name ?? CURRENT_APP_VERSION).replace(/^v/i, '');
-            const updateAvailable = this.compareSemver(latestVersion, CURRENT_APP_VERSION) > 0;
-            const winInstaller = (data.assets ?? []).find(a => /\.exe$/i.test(a.name));
+            const updateAvailable = compareSemver(latestVersion, CURRENT_APP_VERSION) > 0;
+            const assets = data.assets ?? [];
+            const winInstaller =
+                assets.find(a => /setup.*\.exe$/i.test(a.name)) ??
+                assets.find(a => /\.exe$/i.test(a.name));
 
             return {
                 updateAvailable,
@@ -121,16 +125,26 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
             fs.writeFileSync(destPath, Buffer.concat(chunks));
             this.client?.onDownloadProgress(100, downloaded, totalBytes || downloaded);
 
-            const child = spawn(destPath, ['/S'], {
-                detached: true,
-                stdio: 'ignore',
-                windowsHide: true
-            });
-            child.unref();
+            // Launch installer after a 2-second delay (hidden) so locked app binaries can exit cleanly
+            if (process.platform === 'win32') {
+                const child = spawn(
+                    'cmd.exe',
+                    ['/c', `timeout /t 2 /nobreak >nul & start "" "${destPath}" /S`],
+                    { detached: true, stdio: 'ignore', windowsHide: true }
+                );
+                child.unref();
+            } else {
+                const child = spawn(destPath, [], {
+                    detached: true,
+                    stdio: 'ignore',
+                    windowsHide: true
+                });
+                child.unref();
+            }
 
             return {
                 success: true,
-                message: `Downloaded to ${destPath} and launched installer. Temporary files will be cleaned up on next restart.`
+                message: `Downloaded to ${destPath}. Installer will start in 2s; close Thoth IDE if prompted, and temp files will be cleaned up on restart.`
             };
         } catch (err) {
             return {
@@ -138,17 +152,5 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
                 message: err instanceof Error ? err.message : String(err)
             };
         }
-    }
-
-    private compareSemver(a: string, b: string): number {
-        const pa = a.split('.').map(n => parseInt(n, 10) || 0);
-        const pb = b.split('.').map(n => parseInt(n, 10) || 0);
-        for (let i = 0; i < 3; i++) {
-            const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
-            if (diff !== 0) {
-                return diff;
-            }
-        }
-        return 0;
     }
 }
