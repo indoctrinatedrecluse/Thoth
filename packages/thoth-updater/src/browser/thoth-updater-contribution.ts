@@ -29,12 +29,20 @@ export class ThothUpdaterContribution
     @inject(ThothUpdaterModalDialog)
     protected readonly updaterModal: ThothUpdaterModalDialog;
 
-    async onStart(): Promise<void> {
-        await this.updaterBackend.cleanupTempUpdates();
-        const res = await this.updaterBackend.checkForUpdates();
-        if (res.updateAvailable) {
-            this.updaterModal.setInitialResult(res);
-            void this.updaterModal.open();
+    onStart(): void {
+        void this.checkOnStartup();
+    }
+
+    private async checkOnStartup(): Promise<void> {
+        try {
+            await this.updaterBackend.cleanupTempUpdates();
+            const res = await this.updaterBackend.checkForUpdates();
+            if (res.updateAvailable) {
+                this.updaterModal.setInitialResult(res);
+                void this.updaterModal.open();
+            }
+        } catch {
+            // Offline or GitHub API unreachable
         }
     }
 

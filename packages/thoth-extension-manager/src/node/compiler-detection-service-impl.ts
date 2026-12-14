@@ -113,7 +113,6 @@ export class CompilerDetectionServiceImpl implements CompilerDetectionService {
             }
         }
 
-        const results: DetectedCompiler[] = [];
         const pathEntries = (process.env.PATH ?? '')
             .split(path.delimiter)
             .map(p => p.trim())
@@ -124,7 +123,7 @@ export class CompilerDetectionServiceImpl implements CompilerDetectionService {
             ? (process.env.PATHEXT ?? '.EXE;.CMD;.BAT;.COM').split(';').filter(Boolean)
             : [''];
 
-        for (const probe of this.probes.values()) {
+        const probeTasks = Array.from(this.probes.values()).map(async probe => {
             const seenPaths = new Set<string>();
             const candidates: Array<{ dir: string; source: 'PATH' | 'ENV' }> = [];
 
@@ -138,11 +137,7 @@ export class CompilerDetectionServiceImpl implements CompilerDetectionService {
                 candidates.push({ dir, source: 'PATH' });
             }
 
-            let foundForProbe = false;
             for (const { dir, source } of candidates) {
-                if (foundForProbe) {
-                    break;
-                }
                 for (const exe of probe.executables) {
                     const resolved = this.resolveExecutable(dir, exe, pathext, isWindows);
                     if (!resolved) {
@@ -155,19 +150,21 @@ export class CompilerDetectionServiceImpl implements CompilerDetectionService {
                     seenPaths.add(normalized);
 
                     const version = await this.readVersion(resolved, probe.versionArgs ?? ['--version'], isWindows);
-                    results.push({
+                    return {
                         probeId: probe.id,
                         name: probe.name,
                         executablePath: resolved,
                         version,
                         source,
                         detectedAt: new Date().toISOString()
-                    });
-                    foundForProbe = true;
-                    break;
+                    } as DetectedCompiler;
                 }
             }
-        }
+            return undefined;
+        });
+
+        const settled = await Promise.all(probeTasks);
+        const results = settled.filter((c): c is DetectedCompiler => Boolean(c));
 
         this.cachedResults = results;
         return results;

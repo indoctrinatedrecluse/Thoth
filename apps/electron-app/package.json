@@ -54,7 +54,7 @@
     "build": "theia build --mode development",
     "build:prod": "theia build --mode production",
     "rebuild": "theia rebuild:electron",
-    "start": "theia start --plugins=local-dir:../../plugins",
+    "start": "theia start",
     "download:plugins": "theia download:plugins",
     "clean": "theia clean"
   },

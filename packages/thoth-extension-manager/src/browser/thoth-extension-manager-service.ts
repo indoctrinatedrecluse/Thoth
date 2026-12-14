@@ -72,10 +72,20 @@ export class ThothExtensionManagerService implements FrontendApplicationContribu
         }
     }
 
-    async onStart(): Promise<void> {
-        await this.refreshLicenseAndSyncExtensions();
-        await this.refreshCompilers();
-        await this.activateAllEligible();
+    onStart(): void {
+        void this.bootAsync();
+    }
+
+    private async bootAsync(): Promise<void> {
+        try {
+            await this.activateAllEligible();
+            await Promise.all([
+                this.refreshLicenseAndSyncExtensions(),
+                this.refreshCompilers()
+            ]);
+        } catch {
+            // Non-fatal startup background sync
+        }
     }
 
     async refreshLicenseAndSyncExtensions(): Promise<LicenseStatusInfo> {
