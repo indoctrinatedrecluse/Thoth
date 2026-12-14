@@ -41,17 +41,43 @@ jobs:
           if (Test-Path "dist\win-unpacked\electron.exe") {
             Rename-Item "dist\win-unpacked\electron.exe" "Thoth IDE.exe" -Force
           }
+          npx --yes rcedit "dist\win-unpacked\Thoth IDE.exe" `
+            --set-icon "apps\electron-app\resources\icons\thoth-icon.ico" `
+            --set-version-string "ProductName" "Thoth IDE" `
+            --set-version-string "FileDescription" "Thoth IDE" `
+            --set-version-string "CompanyName" "Abhishek Mitra (indoctrinatedrecluse)" `
+            --set-file-version "0.1.0" `
+            --set-product-version "0.1.0"
           Copy-Item "apps\electron-app\package.json" "dist\win-unpacked\resources\app\" -Force
           Copy-Item "apps\electron-app\lib" "dist\win-unpacked\resources\app\lib" -Recurse -Force
+          New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\resources\icons" -Force | Out-Null
           New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\lib\backend\resources\icons" -Force | Out-Null
+          Copy-Item "apps\electron-app\resources\icons\*" "dist\win-unpacked\resources\app\resources\icons\" -Force
           Copy-Item "apps\electron-app\resources\icons\*" "dist\win-unpacked\resources\app\lib\backend\resources\icons\" -Force
+          New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\resources\media" -Force | Out-Null
           New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\lib\frontend\resources\media" -Force | Out-Null
+          Copy-Item "apps\electron-app\resources\media\*" "dist\win-unpacked\resources\app\resources\media\" -Force
           Copy-Item "apps\electron-app\resources\media\*" "dist\win-unpacked\resources\app\lib\frontend\resources\media\" -Force
           Compress-Archive -Path "dist\win-unpacked\*" -DestinationPath "dist\Thoth-IDE-Portable-${{ github.ref_name }}.zip" -Force
+          Copy-Item "dist\Thoth-IDE-Portable-${{ github.ref_name }}.zip" "dist\ThothIDE-payload.zip" -Force
 
       - name: Build NSIS Installer
         shell: pwsh
         run: |
+          & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe `
+            /out:installer\ThothSetupUI.exe `
+            /win32icon:apps\electron-app\resources\icons\thoth-icon.ico `
+            /lib:"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF" `
+            /reference:PresentationFramework.dll `
+            /reference:PresentationCore.dll `
+            /reference:WindowsBase.dll `
+            /reference:System.Xaml.dll `
+            /reference:System.IO.Compression.dll `
+            /reference:System.IO.Compression.FileSystem.dll `
+            /reference:System.Windows.Forms.dll `
+            /reference:Microsoft.CSharp.dll `
+            installer\ThothSetupUI.cs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:Path = "C:\Program Files (x86)\NSIS;C:\Program Files\NSIS;$env:Path"
           if (-not (Get-Command makensis.exe -ErrorAction SilentlyContinue)) {
             choco install nsis -y --no-progress

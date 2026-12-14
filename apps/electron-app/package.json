@@ -2,6 +2,7 @@
   "name": "@thoth/electron-app",
   "version": "0.1.0",
   "private": true,
+  "main": "lib/backend/electron-main.js",
   "description": "Thoth IDE Electron distribution",
   "author": "Abhishek Mitra (indoctrinatedrecluse)",
   "homepage": "https://github.com/indoctrinatedrecluse/Thoth",
@@ -95,7 +96,8 @@
           "splashScreenOptions": {
             "content": "resources/icons/thoth-icon.svg",
             "width": 256,
-            "height": 256
+            "height": 256,
+            "minDuration": 3000
           }
         }
       }
