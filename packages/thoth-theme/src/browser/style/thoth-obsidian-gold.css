@@ -24,6 +24,42 @@ body.thoth-theme-active {
     --theia-focusBorder: var(--thoth-gold);
     --theia-button-background: var(--thoth-gold);
     --theia-button-foreground: #0b0d14;
+    --theia-notifications-background: #121828;
+    --theia-notifications-foreground: #f4ebd0;
+    --theia-notifications-border: rgba(212, 175, 55, 0.35);
+    --theia-notificationCenterHeader-background: #0e1320;
+    --theia-notificationCenterHeader-foreground: #f5d061;
+    --theia-editorWidget-background: #121828;
+    --theia-editorWidget-foreground: #f4ebd0;
+    --theia-editorWidget-border: rgba(212, 175, 55, 0.3);
+    --theia-dialog-background: #0e1320;
+    --theia-dialog-foreground: #f4ebd0;
+}
+
+/* Ensure Theia Notification Toasts & Dialogs use dark Obsidian/Lapis surfaces */
+.theia-notifications-container .theia-notification-list-item,
+.theia-notification-toasts .theia-notification-list-item {
+    background: #121828 !important;
+    color: #f4ebd0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.theia-notification-list-item .theia-notification-message,
+.theia-notification-list-item .theia-notification-source {
+    color: #f4ebd0 !important;
+}
+
+.dialogBlock {
+    background: #0e1320 !important;
+    color: #f4ebd0 !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+.dialogBlock .dialogTitle {
+    background: #080a10 !important;
+    color: #f5d061 !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25) !important;
 }
 
 body.thoth-theme-active .p-TabBar-tab.p-mod-current {

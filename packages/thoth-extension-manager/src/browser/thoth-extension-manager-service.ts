@@ -162,11 +162,12 @@ export class ThothExtensionManagerService implements FrontendApplicationContribu
         }
     }
 
-    async activateExtension(id: string): Promise<void> {
+    async activateExtension(id: string, visited = new Set<string>()): Promise<void> {
         const entry = this.entries.get(id);
-        if (!entry) {
+        if (!entry || visited.has(id)) {
             return;
         }
+        visited.add(id);
         const { record, lifecycle } = entry;
 
         // 1. License gate check
@@ -180,9 +181,12 @@ export class ThothExtensionManagerService implements FrontendApplicationContribu
             return;
         }
 
-        // 2. Dependency check
+        // 2. Dependency check (topologically activate registered dependencies first)
         for (const depId of record.manifest.dependencies ?? []) {
             const dep = this.entries.get(depId);
+            if (dep && dep.record.status === 'registered') {
+                await this.activateExtension(depId, visited);
+            }
             if (!dep || dep.record.status !== 'active') {
                 record.status = 'error';
                 record.error = `Missing or inactive dependency: "${depId}".`;

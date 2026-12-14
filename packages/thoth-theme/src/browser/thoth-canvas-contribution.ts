@@ -53,7 +53,7 @@ export class ThothCanvasContribution
         this.workspaceService.onWorkspaceChanged(roots => {
             if (roots.length > 0) {
                 this.shell.expandPanel('left');
-                void this.commandService.executeCommand('navigator.focus');
+                void this.commandService.executeCommand('fileNavigator:activate').catch(() => undefined);
             }
         });
     }
@@ -61,7 +61,7 @@ export class ThothCanvasContribution
     async onDidInitializeLayout(_app: FrontendApplication): Promise<void> {
         if (this.workspaceService.tryGetRoots().length > 0) {
             this.shell.expandPanel('left');
-            void this.commandService.executeCommand('navigator.focus');
+            void this.commandService.executeCommand('fileNavigator:activate').catch(() => undefined);
         }
     }
 
