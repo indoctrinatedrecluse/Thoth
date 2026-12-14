@@ -1,0 +1,23 @@
+{
+  "name": "@thoth/notifications",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth IDE comprehensive Notifications Engine with startup re-evaluation, Bell status counter, popup routing, and crash guards",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/browser/thoth-notifications-frontend-module.js",
+  "types": "lib/browser/thoth-notifications-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-notifications-frontend-module"
+    }
+  ]
+}

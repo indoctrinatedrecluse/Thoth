@@ -45,6 +45,7 @@
     "@thoth/lang-markdown": "0.1.0",
     "@thoth/lang-python": "0.1.0",
     "@thoth/lang-rust": "0.1.0",
+    "@thoth/notifications": "0.1.0",
     "@thoth/theme-obsidian-gold": "0.1.0",
     "@thoth/updater": "0.1.0",
     "@vscode/windows-ca-certs": "^0.3.4"
@@ -69,6 +70,9 @@
           "dark": "dark"
         },
         "defaultPreferences": {
+          "application.confirmExit": "ifRequired",
+          "window.restoreWindows": "all",
+          "files.hotExit": "off",
           "editor.fontSize": 14,
           "editor.fontLigatures": true,
           "editor.smoothScrolling": true,

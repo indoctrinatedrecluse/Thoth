@@ -228,6 +228,16 @@ export class ThothExtensionManagerService implements FrontendApplicationContribu
         } catch (err) {
             record.status = 'error';
             record.error = err instanceof Error ? err.message : String(err);
+
+            // Smooth fallback: if this extension was winning a parser conflict, fall back to another contender
+            for (const conflict of this.conflicts) {
+                if (conflict.winnerExtensionId === id) {
+                    const fallback = conflict.contenders.find(c => c.extensionId !== id);
+                    if (fallback) {
+                        this.conflictEngine.setPreferredExtension(conflict.target, fallback.extensionId);
+                    }
+                }
+            }
         }
 
         this.recomputeConflicts();
@@ -315,6 +325,11 @@ export class ThothExtensionManagerService implements FrontendApplicationContribu
     }
 
     private recomputeConflicts(): void {
-        this.conflicts = this.conflictEngine.analyze(this.getAllExtensions());
+        try {
+            this.conflicts = this.conflictEngine.analyze(this.getAllExtensions());
+        } catch {
+            // Smooth fallback: keep IDE functional even if a malformed rule fails analysis
+            this.conflicts = [];
+        }
     }
 }

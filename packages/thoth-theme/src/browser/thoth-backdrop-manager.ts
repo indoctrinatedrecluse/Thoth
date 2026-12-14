@@ -4,7 +4,6 @@ import { StatusBar, StatusBarAlignment } from '@theia/core/lib/browser/status-ba
 
 export type CanvasBgMode = 'particles' | 'still-gold' | 'video' | 'off';
 
-export const CANVAS_BG_MODE_KEY = 'thoth.canvasBgMode.v1';
 const MODE_ORDER: CanvasBgMode[] = ['particles', 'still-gold', 'video', 'off'];
 const RED_PARTICLE_COLORS = ['#ff3b30', '#ff4d4d', '#e11d48', '#ff6b4a'];
 const AMBER_GOLD_COLORS = ['#ffb000', '#ffd700', '#ff9500', '#ffe066'];
@@ -51,14 +50,8 @@ export class ThothBackdropManager {
     };
 
     initialize(): void {
-        try {
-            const saved = window.localStorage.getItem(CANVAS_BG_MODE_KEY) as CanvasBgMode | null;
-            if (saved && MODE_ORDER.includes(saved)) {
-                this.mode = saved;
-            }
-        } catch {
-            // Ignore storage errors
-        }
+        // Always default to Blank Canvas + Particles on IDE launch
+        this.mode = 'particles';
 
         if (!this.rootEl) {
             const root = document.createElement('div');
@@ -80,11 +73,6 @@ export class ThothBackdropManager {
 
     setMode(next: CanvasBgMode): void {
         this.mode = next;
-        try {
-            window.localStorage.setItem(CANVAS_BG_MODE_KEY, next);
-        } catch {
-            // Ignore
-        }
         this.applyModeDom();
         void this.updateStatusBar();
         this.onDidChangeMode.fire(next);
