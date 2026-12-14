@@ -1,0 +1,27 @@
+{
+  "name": "@thoth/ai-core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared AI infrastructure for Thoth IDE: AES-256-GCM Registry key storage, workspace-scoped chat history, and bubbly chat UI",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/ai-types.js",
+  "types": "lib/common/ai-types.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/history.test.mjs",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/workspace": "1.78.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ai-core-frontend-module",
+      "backend": "lib/node/thoth-ai-core-backend-module"
+    }
+  ]
+}

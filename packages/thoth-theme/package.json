@@ -1,0 +1,22 @@
+{
+  "name": "@thoth/theme-obsidian-gold",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth Obsidian & Gold mythological theme package for Eclipse Theia",
+  "main": "lib/browser/thoth-theme-frontend-module.js",
+  "types": "lib/browser/thoth-theme-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/workspace": "1.78.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-theme-frontend-module"
+    }
+  ]
+}

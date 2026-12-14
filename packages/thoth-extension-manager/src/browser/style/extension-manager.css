@@ -1,0 +1,301 @@
+.thoth-ext-manager {
+    padding: 12px;
+    color: var(--theia-foreground);
+    overflow-y: auto;
+    height: 100%;
+}
+
+.thoth-ext-header {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+}
+
+.thoth-ext-header h2 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--thoth-gold, #d4af37);
+}
+
+.thoth-ext-header p {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.thoth-ext-modal {
+    width: 680px;
+    max-width: 86vw;
+    min-height: 420px;
+    max-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--theia-foreground);
+}
+
+.thoth-ext-modal-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    padding-bottom: 8px;
+}
+
+.thoth-ext-tab {
+    background: transparent;
+    color: var(--theia-foreground);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.thoth-ext-tab.is-active {
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-ext-modal-body {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thoth-ext-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+}
+
+.thoth-ext-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.thoth-ext-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-ext-card {
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--theia-editorWidget-background, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+}
+
+.thoth-ext-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.thoth-ext-badges {
+    display: flex;
+    gap: 6px;
+}
+
+.thoth-ext-name {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.thoth-ext-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.thoth-ext-badge--active {
+    background: rgba(45, 212, 191, 0.16);
+    color: #2dd4bf;
+}
+
+.thoth-ext-badge--disabled,
+.thoth-ext-badge--registered,
+.thoth-ext-badge--loading {
+    background: rgba(212, 175, 55, 0.15);
+    color: #d4af37;
+}
+
+.thoth-ext-badge--blocked,
+.thoth-ext-badge--error {
+    background: rgba(248, 113, 113, 0.18);
+    color: #f87171;
+}
+
+.thoth-ext-badge--tier {
+    background: rgba(244, 235, 208, 0.1);
+    color: var(--thoth-papyrus, #f4ebd0);
+}
+
+.thoth-ext-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    opacity: 0.75;
+    margin: 4px 0;
+    word-break: break-all;
+}
+
+.thoth-ext-desc {
+    margin: 4px 0 6px 0;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.thoth-ext-telemetry {
+    font-size: 10px;
+    color: var(--thoth-turquoise, #2dd4bf);
+    margin-bottom: 4px;
+}
+
+.thoth-ext-error {
+    font-size: 11px;
+    color: #f87171;
+    margin: 4px 0;
+}
+
+.thoth-ext-empty {
+    font-size: 12px;
+    opacity: 0.75;
+    padding: 12px 0;
+}
+
+.thoth-ext-conflict-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.thoth-ext-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* License Modal & Increasing-Flair Badges */
+.thoth-license-modal {
+    width: 640px;
+    max-width: 88vw;
+    max-height: 74vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--theia-foreground);
+}
+
+.thoth-license-summary,
+.thoth-license-form,
+.thoth-license-legal {
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--theia-editorWidget-background, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.28));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-license-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.thoth-lic-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+.thoth-lic-badge--trial {
+    background: rgba(244, 235, 208, 0.14);
+    border: 1px solid rgba(244, 235, 208, 0.35);
+    color: #f4ebd0;
+}
+
+.thoth-lic-badge--expired {
+    background: rgba(248, 113, 113, 0.2);
+    border: 1px solid #f87171;
+    color: #f87171;
+}
+
+.thoth-lic-badge--user {
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.25), rgba(14, 116, 144, 0.35));
+    border: 1px solid #2dd4bf;
+    color: #5eead4;
+}
+
+.thoth-lic-badge--dev {
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.28), rgba(212, 175, 55, 0.28));
+    border: 1px solid #d4af37;
+    color: #f5d061;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+}
+
+.thoth-lic-badge--admin {
+    background: linear-gradient(135deg, #d4af37, #ff3b30);
+    border: 1px solid #fce79c;
+    color: #0b0d14;
+    box-shadow: 0 0 14px rgba(255, 59, 48, 0.55), 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.thoth-license-meta {
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.thoth-lic-mini-btn {
+    padding: 1px 8px;
+    font-size: 10px;
+}
+
+.thoth-license-creds {
+    display: flex;
+    gap: 8px;
+}
+
+.thoth-license-creds input {
+    flex: 1;
+}
+
+.thoth-license-feedback.is-ok {
+    font-size: 12px;
+    color: #2dd4bf;
+}
+
+.thoth-license-feedback.is-err {
+    font-size: 12px;
+    color: #f87171;
+}
+
+.thoth-license-text {
+    margin: 0;
+    padding: 8px;
+    border-radius: 6px;
+    background: #080a10;
+    font-size: 11px;
+    max-height: 150px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}

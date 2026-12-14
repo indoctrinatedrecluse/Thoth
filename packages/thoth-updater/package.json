@@ -1,0 +1,23 @@
+{
+  "name": "@thoth/updater",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth IDE auto-updater: GitHub Releases check on launch & Help menu, Markdown release notes, progress meter, and temp cleanup",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/updater-protocol.js",
+  "types": "lib/common/updater-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-updater-frontend-module",
+      "backend": "lib/node/thoth-updater-backend-module"
+    }
+  ]
+}

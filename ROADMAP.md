@@ -18,9 +18,13 @@ This document tracks planned features, architectural milestones, and active deve
 ## 🔌 Phase 1: Thoth Extension Manager & Modular Core
 *Goal: A dedicated extension manager orchestrating internal UI/theme modules and external `.vsix` language/tooling plugins.*
 
-- [ ] Design extension manifest & capability model (UI extensions vs. Language/Tooling extensions).
-- [ ] Implement `@thoth/extension-manager` backend & frontend services.
-- [ ] Build Extension Manager UI panel (install, enable/disable, configure, inspect status).
+- [x] Design extension manifest & capability model (UI extensions vs. Language/Tooling extensions).
+- [x] Implement `@thoth/extension-manager` backend & frontend services with lifecycle/error isolation.
+- [x] Build Subordinate **Conflict Resolution Engine** for overlapping parser rules & file extensions.
+- [x] Build Subordinate **Compiler Detection Engine** scanning `PATH` & toolchain env vars (`JAVA_HOME`, `NODE_HOME`, etc.).
+- [x] Prepare **License Gating** (`ThothLicenseGateService` & tier policies) for future commercial/pro extensions.
+- [x] Build theme-consistent Extension Sanctuary Modal & sidebar panel.
+- [ ] Add signed license-key activation & remote entitlement verification for gated extensions.
 - [ ] Integrate Open VSX registry client for discovering and installing `.vsix` plugins.
 - [ ] Add curated "Java Core Pack" auto-provisioning on first launch.
 

@@ -1,0 +1,24 @@
+{
+  "name": "@thoth/lang-jsts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth JavaScript/TypeScript language support extension (Monarch syntax highlighting, snippets, and Node/TSC probes)",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/browser/thoth-lang-jsts-frontend-module.js",
+  "types": "lib/browser/thoth-lang-jsts-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/monaco-editor-core": "1.144.1",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-lang-jsts-frontend-module"
+    }
+  ]
+}

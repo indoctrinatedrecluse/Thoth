@@ -1,0 +1,28 @@
+{
+  "name": "@thoth/ai-antigravity",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth Antigravity ACP client extension (agy acp) with dynamic onboarding, Turbo mode, and workspace-scoped history",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/antigravity-protocol.js",
+  "types": "lib/common/antigravity-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/terminal": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/ai-core": "0.1.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ai-antigravity-frontend-module",
+      "backend": "lib/node/thoth-ai-antigravity-backend-module"
+    }
+  ]
+}

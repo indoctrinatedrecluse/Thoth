@@ -17,6 +17,8 @@
 
 **Thoth IDE** combines full-featured, production-grade Java development tooling with a bold, theatrical visual identity inspired by **Thoth** (Egyptian deity of wisdom, writing, and knowledge). Instead of a sterile dark-gray editor, Thoth embraces **gold-on-obsidian palettes, animated WebGL shaders, reactive build/debug effects, custom iconography, and mythological UI metaphors**—without sacrificing typing responsiveness, refactoring power, or debugger depth.
 
+> **Development Focus:** Thoth is being engineered as a **rock-solid, industry-grade text editor first** (unified Command Palette, workspace-wide search & replace, multi-pane resizing, ConPTY terminal, and QoL text/layout tools). **Language support and syntax highlighting** (via Eclipse JDT.LS, `java-debug`, and Open VSX plugins) are planned for the upcoming **Extensions & Extension Manager** phase.
+
 ---
 
 ## 🧱 Tech Stack

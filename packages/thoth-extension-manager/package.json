@@ -1,0 +1,24 @@
+{
+  "name": "@thoth/extension-manager",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Dynamic Extension Manager with Conflict Resolution, Compiler Detection, and License Gating for Thoth IDE",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/extension-types.js",
+  "types": "lib/common/extension-types.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/engines.test.mjs",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-extension-manager-frontend-module",
+      "backend": "lib/node/thoth-extension-manager-backend-module"
+    }
+  ]
+}

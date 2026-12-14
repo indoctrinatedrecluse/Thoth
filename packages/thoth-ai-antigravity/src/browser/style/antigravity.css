@@ -1,0 +1,64 @@
+.thoth-agy-setup {
+    height: 100%;
+    padding: 16px;
+    background: var(--thoth-obsidian, #0b0d14);
+    color: var(--theia-foreground, #f4ebd0);
+    overflow-y: auto;
+}
+
+.thoth-agy-card {
+    border-radius: 16px;
+    padding: 16px;
+    background: var(--thoth-lapis, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.3));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.thoth-agy-card h3 {
+    margin: 0;
+    color: var(--thoth-gold-bright, #f5d061);
+}
+
+.thoth-agy-msg {
+    margin: 0;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.thoth-agy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.thoth-agy-guide {
+    border-radius: 12px;
+    padding: 12px;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    font-size: 12px;
+}
+
+.thoth-agy-guide h4 {
+    margin: 0 0 6px 0;
+    color: #2dd4bf;
+}
+
+.thoth-agy-guide ol {
+    margin: 6px 0 10px 0;
+    padding-left: 18px;
+    line-height: 1.5;
+}
+
+.thoth-agy-log {
+    margin: 0;
+    font-size: 11px;
+    color: var(--thoth-gold, #d4af37);
+}
+
+.thoth-agy-footer {
+    display: flex;
+    justify-content: flex-end;
+}

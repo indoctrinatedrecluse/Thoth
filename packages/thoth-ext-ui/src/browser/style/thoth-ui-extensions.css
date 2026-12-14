@@ -1,0 +1,42 @@
+/* 1. Ambient Shader Aura Canvas */
+.thoth-ambient-aura-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* 2. Mythos Theme Variants */
+body[data-thoth-variant='lapis-turquoise'] {
+    --thoth-obsidian: #07111e;
+    --thoth-lapis: #0d1d33;
+    --thoth-gold: #2dd4bf;
+    --thoth-gold-bright: #5eead4;
+}
+
+body[data-thoth-variant='papyrus-warm'] {
+    --thoth-obsidian: #1f1a14;
+    --thoth-lapis: #2a231b;
+    --thoth-gold: #e8b954;
+    --thoth-gold-bright: #fbe094;
+}
+
+/* 3. Minimap Gold Lens */
+body.thoth-minimap-lens .monaco-editor .minimap-slider .minimap-slider-horizontal {
+    background: rgba(212, 175, 55, 0.16) !important;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* 4. Tab & Dirty Badges */
+body.thoth-tab-badges .p-TabBar-tab.theia-mod-dirty .p-TabBar-tabCloseIcon::before {
+    color: var(--thoth-gold-bright, #f5d061);
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.7);
+}
+
+/* 5. Notification Toast & Progress Styler */
+body.thoth-toast-styler .theia-notification-list-item {
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

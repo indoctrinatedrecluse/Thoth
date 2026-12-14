@@ -1,0 +1,28 @@
+{
+  "name": "@thoth/ext-functional",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "10 functional extensions for Thoth IDE (Task Runner, Formatter, Bookmarks, TODO Explorer, HTTP Client, Env Inspector, Snippets, Scratchpad, Checksum/Hex, Test Explorer)",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/functional-protocol.js",
+  "types": "lib/common/functional-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/monaco-editor-core": "1.144.1",
+    "@theia/output": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ext-functional-frontend-module",
+      "backend": "lib/node/thoth-ext-functional-backend-module"
+    }
+  ]
+}

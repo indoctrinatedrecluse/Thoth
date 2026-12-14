@@ -1,0 +1,65 @@
+.thoth-updater-modal {
+    width: 560px;
+    max-width: 86vw;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--theia-foreground);
+}
+
+.thoth-updater-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--thoth-gold-bright, #f5d061);
+}
+
+.thoth-updater-notes {
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #121828;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.thoth-updater-notes h2,
+.thoth-updater-notes h3,
+.thoth-updater-notes h4 {
+    margin: 6px 0 4px 0;
+    color: var(--thoth-gold, #d4af37);
+}
+
+.thoth-updater-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.thoth-updater-progress-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #121828;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.35));
+    overflow: hidden;
+}
+
+.thoth-updater-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d4af37, #2dd4bf);
+    transition: width 120ms ease;
+}
+
+.thoth-updater-progress-label,
+.thoth-updater-msg {
+    font-size: 11px;
+    color: var(--thoth-turquoise, #2dd4bf);
+}
+
+.thoth-updater-err {
+    font-size: 11px;
+    color: #f87171;
+}

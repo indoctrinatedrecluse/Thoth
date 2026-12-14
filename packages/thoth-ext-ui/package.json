@@ -1,0 +1,26 @@
+{
+  "name": "@thoth/ext-ui",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "10 UI extensions for Thoth IDE (Scales of Ma'at Status, File Meta, Ambient Aura, Theme Switcher, Minimap Lens, Tab Badges, Toast Styler, Terminal Presets, Focus Timer, Command Dock)",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/browser/thoth-ext-ui-frontend-module.js",
+  "types": "lib/browser/thoth-ext-ui-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/markers": "1.78.0",
+    "@theia/terminal": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ext-ui-frontend-module"
+    }
+  ]
+}

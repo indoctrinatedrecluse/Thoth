@@ -1,0 +1,29 @@
+{
+  "name": "@thoth/java-ide",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth Java IDE integration: Build, Run, Debug, Breakpoints, and Java/Maven/Gradle/JS-TS project openers",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/java-ide-protocol.js",
+  "types": "lib/common/java-ide-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/debug": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/output": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-java-ide-frontend-module",
+      "backend": "lib/node/thoth-java-ide-backend-module"
+    }
+  ]
+}

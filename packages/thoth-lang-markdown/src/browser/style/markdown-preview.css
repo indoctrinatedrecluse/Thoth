@@ -1,0 +1,65 @@
+.thoth-md-preview {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--thoth-obsidian, #0b0d14);
+    color: var(--theia-foreground, #f4ebd0);
+    overflow: hidden;
+}
+
+.thoth-md-preview-header {
+    padding: 8px 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--thoth-gold, #d4af37);
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+}
+
+.thoth-md-preview-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 28px;
+    line-height: 1.65;
+    font-size: 14px;
+}
+
+.thoth-md-preview-body h1,
+.thoth-md-preview-body h2,
+.thoth-md-preview-body h3 {
+    color: var(--thoth-gold-bright, #f5d061);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 4px;
+}
+
+.thoth-md-preview-body code {
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--thoth-turquoise, #2dd4bf);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: var(--theia-code-font-family);
+}
+
+.thoth-md-preview-body pre {
+    background: #121828;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    border-radius: 6px;
+    padding: 12px;
+    overflow-x: auto;
+}
+
+.thoth-md-preview-body pre code {
+    background: transparent;
+    padding: 0;
+}
+
+.thoth-md-preview-body blockquote {
+    margin: 10px 0;
+    padding: 6px 14px;
+    border-left: 3px solid var(--thoth-gold, #d4af37);
+    background: rgba(212, 175, 55, 0.06);
+}
+
+.thoth-md-preview-body a {
+    color: var(--thoth-turquoise, #2dd4bf);
+}

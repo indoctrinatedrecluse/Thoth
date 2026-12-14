@@ -1,0 +1,104 @@
+{
+  "name": "@thoth/electron-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thoth IDE Electron distribution",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "homepage": "https://github.com/indoctrinatedrecluse/Thoth",
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/debug": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/electron": "1.78.0",
+    "@theia/file-search": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/keymaps": "1.78.0",
+    "@theia/markers": "1.78.0",
+    "@theia/messages": "1.78.0",
+    "@theia/monaco": "1.78.0",
+    "@theia/navigator": "1.78.0",
+    "@theia/outline-view": "1.78.0",
+    "@theia/output": "1.78.0",
+    "@theia/plugin-ext": "1.78.0",
+    "@theia/plugin-ext-vscode": "1.78.0",
+    "@theia/preferences": "1.78.0",
+    "@theia/process": "1.78.0",
+    "@theia/scm": "1.78.0",
+    "@theia/search-in-workspace": "1.78.0",
+    "@theia/terminal": "1.78.0",
+    "@theia/vsx-registry": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/ai-antigravity": "0.1.0",
+    "@thoth/ai-chat": "0.1.0",
+    "@thoth/ai-core": "0.1.0",
+    "@thoth/editor-qol": "0.1.0",
+    "@thoth/ext-functional": "0.1.0",
+    "@thoth/ext-ui": "0.1.0",
+    "@thoth/extension-manager": "0.1.0",
+    "@thoth/git-studio": "0.1.0",
+    "@thoth/java-ide": "0.1.0",
+    "@thoth/lang-cpp": "0.1.0",
+    "@thoth/lang-extra": "0.1.0",
+    "@thoth/lang-go": "0.1.0",
+    "@thoth/lang-java": "0.1.0",
+    "@thoth/lang-jsts": "0.1.0",
+    "@thoth/lang-markdown": "0.1.0",
+    "@thoth/lang-python": "0.1.0",
+    "@thoth/lang-rust": "0.1.0",
+    "@thoth/theme-obsidian-gold": "0.1.0",
+    "@thoth/updater": "0.1.0",
+    "@vscode/windows-ca-certs": "^0.3.4"
+  },
+  "scripts": {
+    "prepare": "theia rebuild:electron",
+    "build": "theia build --mode development",
+    "build:prod": "theia build --mode production",
+    "rebuild": "theia rebuild:electron",
+    "start": "theia start --plugins=local-dir:../../plugins",
+    "download:plugins": "theia download:plugins",
+    "clean": "theia clean"
+  },
+  "theia": {
+    "target": "electron",
+    "frontend": {
+      "config": {
+        "applicationName": "Thoth IDE",
+        "uriScheme": "thoth",
+        "defaultTheme": {
+          "light": "dark",
+          "dark": "dark"
+        },
+        "defaultPreferences": {
+          "editor.fontSize": 14,
+          "editor.fontLigatures": true,
+          "editor.smoothScrolling": true,
+          "editor.cursorSmoothCaretAnimation": "on",
+          "editor.bracketPairColorization.enabled": true,
+          "editor.renderWhitespace": "selection",
+          "editor.minimap.enabled": true,
+          "terminal.integrated.scrollback": 10000,
+          "terminal.integrated.cursorBlinking": true,
+          "terminal.integrated.gpuAcceleration": "auto"
+        },
+        "electron": {
+          "appUserModelId": "com.indoctrinatedrecluse.thoth-ide",
+          "uriScheme": "thoth",
+          "windowOptions": {
+            "title": "Thoth IDE",
+            "icon": "resources/icons/thoth-icon.ico"
+          },
+          "splashScreenOptions": {
+            "content": "resources/icons/thoth-icon.svg",
+            "width": 256,
+            "height": 256
+          }
+        }
+      }
+    }
+  },
+  "theiaPluginsDir": "../../plugins",
+  "theiaPlugins": {},
+  "devDependencies": {
+    "electron": "45.4.1"
+  }
+}

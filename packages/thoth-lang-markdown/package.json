@@ -1,0 +1,25 @@
+{
+  "name": "@thoth/lang-markdown",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth Markdown language support extension with Monarch syntax highlighting, snippets, and real-time Live Preview",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/browser/thoth-lang-markdown-frontend-module.js",
+  "types": "lib/browser/thoth-lang-markdown-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/monaco-editor-core": "1.144.1",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-lang-markdown-frontend-module"
+    }
+  ]
+}

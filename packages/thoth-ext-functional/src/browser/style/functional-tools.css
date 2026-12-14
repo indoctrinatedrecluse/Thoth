@@ -1,0 +1,129 @@
+.thoth-tools-hub {
+    padding: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--theia-foreground);
+    overflow: hidden;
+}
+
+.thoth-tools-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    padding-bottom: 6px;
+}
+
+.thoth-tools-tab {
+    background: transparent;
+    color: var(--theia-foreground);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-tools-tab.is-active {
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-tools-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.thoth-tools-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--thoth-gold, #d4af37);
+}
+
+.thoth-tools-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.thoth-tools-card {
+    padding: 8px;
+    border-radius: 6px;
+    background: var(--theia-editorWidget-background, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    font-size: 11px;
+}
+
+.thoth-tools-clickable {
+    cursor: pointer;
+}
+
+.thoth-tools-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.thoth-tools-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-tools-flex {
+    flex: 1;
+}
+
+.thoth-tools-full {
+    height: 100%;
+}
+
+.thoth-tools-scratch {
+    flex: 1;
+    min-height: 160px;
+    resize: none;
+    padding: 8px;
+    font-family: var(--theia-code-font-family);
+}
+
+.thoth-tools-pre {
+    background: #080a10;
+    padding: 8px;
+    border-radius: 4px;
+    max-height: 180px;
+    overflow: auto;
+    font-size: 11px;
+}
+
+.thoth-tools-tag {
+    color: var(--thoth-turquoise, #2dd4bf);
+}
+
+.thoth-tools-sub {
+    opacity: 0.78;
+    margin-top: 2px;
+}
+
+.thoth-tools-link {
+    background: transparent;
+    border: none;
+    color: var(--theia-foreground);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+}
+
+.thoth-tools-empty {
+    font-size: 12px;
+    opacity: 0.75;
+}

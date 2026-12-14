@@ -1,0 +1,35 @@
+{
+  "name": "@thoth/ai-chat",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth BYOK AI Chat extension supporting Gemini, OpenAI, Claude, DeepSeek, OpenRouter, and Ollama with streaming reasoning and agentic tools",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/ai-chat-protocol.js",
+  "types": "lib/common/ai-chat-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "4.0.120",
+    "@ai-sdk/deepseek": "3.0.98",
+    "@ai-sdk/google": "4.0.139",
+    "@ai-sdk/openai": "4.0.134",
+    "@ai-sdk/openai-compatible": "3.0.105",
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/ai-core": "0.1.0",
+    "@thoth/extension-manager": "0.1.0",
+    "ai": "7.1.5",
+    "zod": "4.6.7"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-ai-chat-frontend-module",
+      "backend": "lib/node/thoth-ai-chat-backend-module"
+    }
+  ]
+}

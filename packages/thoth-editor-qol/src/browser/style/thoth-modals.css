@@ -1,0 +1,126 @@
+.thoth-help-modal {
+    width: 720px;
+    max-width: 88vw;
+    height: 500px;
+    max-height: 74vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--theia-foreground);
+}
+
+.thoth-help-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.thoth-help-search {
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 10px;
+}
+
+.thoth-help-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thoth-help-card {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--theia-editorWidget-background, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+}
+
+.thoth-help-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.thoth-help-card-top h3 {
+    margin: 0;
+    font-size: 13px;
+    color: var(--thoth-gold-bright, #f5d061);
+}
+
+.thoth-help-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.16);
+    color: #2dd4bf;
+    text-transform: uppercase;
+}
+
+.thoth-help-summary {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.thoth-help-bullets {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.thoth-help-empty {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.thoth-kb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.thoth-kb-table th {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.3));
+    color: var(--thoth-gold, #d4af37);
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.thoth-kb-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+}
+
+.thoth-kb-label {
+    font-weight: 500;
+}
+
+.thoth-kb-id {
+    font-size: 10px;
+    opacity: 0.65;
+}
+
+.thoth-kb-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    color: var(--thoth-gold-bright, #f5d061);
+    font-family: var(--theia-code-font-family);
+    font-size: 11px;
+}
+
+.thoth-kb-none,
+.thoth-kb-when {
+    font-size: 11px;
+    opacity: 0.7;
+}

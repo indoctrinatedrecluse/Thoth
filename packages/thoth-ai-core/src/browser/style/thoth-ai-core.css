@@ -1,0 +1,498 @@
+.thoth-chat-root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--thoth-obsidian, #0b0d14);
+    color: var(--theia-foreground, #f4ebd0);
+    overflow: hidden;
+}
+
+.thoth-chat-header {
+    padding: 10px 12px;
+    background: var(--thoth-lapis, #121828);
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-chat-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.thoth-chat-title-row h3 {
+    margin: 0;
+    font-size: 13px;
+    color: var(--thoth-gold-bright, #f5d061);
+}
+
+.thoth-chat-header-btns {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.thoth-chat-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.thoth-pill-btn {
+    border-radius: 999px;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.35));
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--theia-foreground);
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-pill-btn--primary {
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-pill-select {
+    flex: 1;
+    min-width: 0;
+    border-radius: 999px;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.35));
+    background: #0b0d14;
+    color: var(--theia-foreground);
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+.thoth-mode-switch {
+    display: flex;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.35));
+}
+
+.thoth-mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--theia-foreground);
+    padding: 4px 9px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.thoth-mode-btn.is-active {
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-mode-btn--hot.is-active {
+    background: #ff4d4d;
+    color: #ffffff;
+}
+
+.thoth-history-drawer {
+    background: #0f1524;
+    border-bottom: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    padding: 8px 12px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.thoth-history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--thoth-gold, #d4af37);
+    margin-bottom: 6px;
+}
+
+.thoth-history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.thoth-history-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px 8px;
+}
+
+.thoth-history-item.is-current {
+    border: 1px solid var(--thoth-turquoise, #2dd4bf);
+}
+
+.thoth-history-open {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    color: var(--theia-foreground);
+    cursor: pointer;
+    font-size: 11px;
+    text-align: left;
+}
+
+.thoth-history-del {
+    background: transparent;
+    border: none;
+    color: #f87171;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.thoth-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thoth-chat-notice,
+.thoth-chat-welcome,
+.thoth-chat-empty {
+    font-size: 11px;
+    opacity: 0.78;
+    text-align: center;
+    padding: 6px 10px;
+}
+
+.thoth-bubble {
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-width: 94%;
+    word-break: break-word;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.thoth-bubble--user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.12));
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-bottom-right-radius: 4px;
+}
+
+.thoth-bubble--assistant {
+    align-self: flex-start;
+    background: var(--thoth-lapis, #121828);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    border-bottom-left-radius: 4px;
+}
+
+.thoth-bubble-text {
+    white-space: pre-wrap;
+}
+
+.thoth-bubble-reasoning {
+    border-radius: 12px;
+    background: rgba(45, 212, 191, 0.08);
+    border: 1px solid rgba(45, 212, 191, 0.28);
+    padding: 6px 10px;
+}
+
+.thoth-reasoning-body {
+    margin: 6px 0 0 0;
+    font-size: 11px;
+    white-space: pre-wrap;
+    opacity: 0.85;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.thoth-bubble-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.thoth-bubble-tool {
+    border-radius: 12px;
+    background: rgba(11, 13, 20, 0.65);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    padding: 5px 9px;
+    font-size: 11px;
+}
+
+.thoth-bubble-tool-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+}
+
+.thoth-bubble-tool-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.thoth-bubble-toggle {
+    background: transparent;
+    border: none;
+    color: var(--theia-foreground);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    padding: 0;
+    text-align: left;
+}
+
+.thoth-tool-status {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--thoth-turquoise, #2dd4bf);
+}
+
+.thoth-diff-btn {
+    border-radius: 999px;
+    border: 1px solid var(--thoth-gold, #d4af37);
+    background: rgba(212, 175, 55, 0.16);
+    color: var(--thoth-gold-bright, #f5d061);
+    font-size: 10px;
+    padding: 1px 7px;
+    cursor: pointer;
+}
+
+.thoth-bubble-tool-body {
+    margin: 6px 0 0 0;
+    font-size: 10px;
+    max-height: 140px;
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+.thoth-bubble-summary {
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 5px 9px;
+}
+
+.thoth-summary-list {
+    margin: 6px 0 0 0;
+    padding-left: 16px;
+    font-size: 11px;
+}
+
+.thoth-summary-link {
+    background: transparent;
+    border: none;
+    color: var(--thoth-turquoise, #2dd4bf);
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+.thoth-approval-bubble {
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid #f59e0b;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 11px;
+}
+
+.thoth-approval-cmd {
+    display: block;
+    margin-top: 4px;
+    padding: 4px 6px;
+    background: #0b0d14;
+    border-radius: 6px;
+}
+
+.thoth-approval-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.thoth-chat-composer {
+    padding: 10px 12px;
+    border-top: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    background: var(--thoth-lapis, #121828);
+    position: relative;
+}
+
+.thoth-at-popup {
+    position: absolute;
+    bottom: 100%;
+    left: 12px;
+    right: 12px;
+    background: #0b0d14;
+    border: 1px solid var(--thoth-gold, #d4af37);
+    border-radius: 12px;
+    padding: 4px;
+    max-height: 160px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.thoth-at-item {
+    background: transparent;
+    border: none;
+    color: var(--theia-foreground);
+    text-align: left;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-at-item:hover {
+    background: rgba(212, 175, 55, 0.18);
+}
+
+.thoth-composer-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    background: #0b0d14;
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.35));
+    border-radius: 18px;
+    padding: 8px 10px;
+}
+
+.thoth-composer-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--theia-foreground);
+    resize: none;
+    outline: none;
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.thoth-send-btn {
+    border-radius: 999px;
+    border: none;
+    background: var(--thoth-gold, #d4af37);
+    color: #0b0d14;
+    font-weight: 700;
+    padding: 6px 14px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-send-btn--stop {
+    background: #ff4d4d;
+    color: #ffffff;
+}
+
+/* API Keys Modal */
+.thoth-apikeys-modal {
+    width: 660px;
+    max-width: 88vw;
+    max-height: 72vh;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--theia-foreground);
+}
+
+.thoth-apikeys-note {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.thoth-apikeys-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thoth-apikey-card {
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--thoth-lapis, #121828);
+    border: 1px solid var(--thoth-border-gold, rgba(212, 175, 55, 0.25));
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.thoth-apikey-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--thoth-gold-bright, #f5d061);
+}
+
+.thoth-apikey-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.16);
+    color: #2dd4bf;
+}
+
+.thoth-apikey-row {
+    display: flex;
+    gap: 6px;
+}
+
+.thoth-apikey-input {
+    flex: 1;
+}
+
+.thoth-apikey-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.thoth-apikey-status {
+    font-size: 11px;
+}
+
+.thoth-apikey-status.is-ok {
+    color: #2dd4bf;
+}
+
+.thoth-apikey-status.is-err {
+    color: #f87171;
+}
+
+.thoth-diff-drawer {
+    background: #080a10;
+    border-top: 1px solid var(--thoth-gold, #d4af37);
+    padding: 8px 12px;
+    max-height: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.thoth-diff-pre {
+    margin: 0;
+    overflow: auto;
+    font-size: 11px;
+    white-space: pre-wrap;
+}
