@@ -41,13 +41,15 @@ jobs:
           if (Test-Path "dist\win-unpacked\electron.exe") {
             Rename-Item "dist\win-unpacked\electron.exe" "Thoth IDE.exe" -Force
           }
-          npx --yes rcedit "dist\win-unpacked\Thoth IDE.exe" `
+          Invoke-WebRequest -Uri "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe" -OutFile "dist\rcedit-x64.exe"
+          & "dist\rcedit-x64.exe" "dist\win-unpacked\Thoth IDE.exe" `
             --set-icon "apps\electron-app\resources\icons\thoth-icon.ico" `
             --set-version-string "ProductName" "Thoth IDE" `
             --set-version-string "FileDescription" "Thoth IDE" `
             --set-version-string "CompanyName" "Abhishek Mitra (indoctrinatedrecluse)" `
             --set-file-version "0.1.0" `
             --set-product-version "0.1.0"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item "apps\electron-app\package.json" "dist\win-unpacked\resources\app\" -Force
           Copy-Item "apps\electron-app\lib" "dist\win-unpacked\resources\app\lib" -Recurse -Force
           New-Item -ItemType Directory -Path "dist\win-unpacked\resources\app\resources\icons" -Force | Out-Null
