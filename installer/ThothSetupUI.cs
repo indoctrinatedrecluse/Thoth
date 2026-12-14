@@ -465,6 +465,7 @@ namespace ThothSetup
                 {
                     await Task.Run(() =>
                     {
+                        KillRunningThothProcesses(targetDir);
                         Directory.CreateDirectory(targetDir);
                         using (var archive = ZipFile.OpenRead(payloadZip))
                         {
@@ -483,7 +484,7 @@ namespace ThothSetup
                                 else
                                 {
                                     Directory.CreateDirectory(System.IO.Path.GetDirectoryName(destPath));
-                                    entry.ExtractToFile(destPath, true);
+                                    ExtractEntryWithRetry(entry, destPath);
                                 }
 
                                 done++;
@@ -641,6 +642,7 @@ namespace ThothSetup
             {
                 try
                 {
+                    KillRunningThothProcesses(installDir);
                     string desktopLnk = System.IO.Path.Combine(
                         Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                         ProductName + ".lnk");
@@ -716,6 +718,42 @@ namespace ThothSetup
             lnk.Save();
             Marshal.FinalReleaseComObject(lnk);
             Marshal.FinalReleaseComObject(shell);
+        }
+
+        private static void KillRunningThothProcesses(string targetDir)
+        {
+            string fullTarget = System.IO.Path.GetFullPath(targetDir).TrimEnd('\\') + "\\";
+            foreach (var proc in Process.GetProcessesByName("Thoth IDE"))
+            {
+                try
+                {
+                    string exePath = proc.MainModule != null ? proc.MainModule.FileName : "";
+                    if (string.IsNullOrEmpty(exePath) || exePath.StartsWith(fullTarget, StringComparison.OrdinalIgnoreCase))
+                    {
+                        proc.Kill();
+                        proc.WaitForExit(5000);
+                    }
+                }
+                catch { }
+            }
+            System.Threading.Thread.Sleep(400);
+        }
+
+        private static void ExtractEntryWithRetry(ZipArchiveEntry entry, string destPath)
+        {
+            for (int attempt = 0; attempt < 4; attempt++)
+            {
+                try
+                {
+                    entry.ExtractToFile(destPath, true);
+                    return;
+                }
+                catch (IOException)
+                {
+                    if (attempt >= 3) throw;
+                    System.Threading.Thread.Sleep(350);
+                }
+            }
         }
 
         private static void RunHiddenPowerShell(string command)
