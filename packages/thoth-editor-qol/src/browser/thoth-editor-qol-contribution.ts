@@ -110,6 +110,11 @@ export namespace ThothEditorQolCommands {
         category: 'Thoth',
         label: 'Join Selected Lines'
     };
+    export const ORGANIZE_IMPORTS: Command = {
+        id: 'thoth.editor.organizeImports',
+        category: 'Thoth',
+        label: 'Organize & Sort Imports (Java / JS / TS)'
+    };
     export const TOGGLE_SCRIBE_MODE: Command = {
         id: 'thoth.layout.toggleScribeMode',
         category: 'Thoth',
@@ -266,6 +271,11 @@ export class ThothEditorQolContribution
             execute: () => this.transformTargetLines(lines => [lines.map(l => l.trim()).join(' ')])
         });
 
+        registry.registerCommand(ThothEditorQolCommands.ORGANIZE_IMPORTS, {
+            isEnabled: () => this.hasActiveEditor(),
+            execute: () => this.organizeImportsInActiveEditor()
+        });
+
         registry.registerCommand(ThothEditorQolCommands.TOGGLE_SCRIBE_MODE, {
             execute: () => this.toggleScribeMode()
         });
@@ -336,6 +346,51 @@ export class ThothEditorQolContribution
             keybinding: 'ctrlcmd+j',
             when: 'editorTextFocus'
         });
+        keybindings.registerKeybinding({
+            command: ThothEditorQolCommands.ORGANIZE_IMPORTS.id,
+            keybinding: 'shift+alt+o',
+            when: 'editorTextFocus'
+        });
+    }
+
+    private organizeImportsInActiveEditor(): void {
+        const editor = this.getActiveEditor();
+        if (!editor) {
+            return;
+        }
+        const doc = editor.document;
+        const lines: string[] = [];
+        for (let i = 0; i < doc.lineCount; i++) {
+            lines.push(doc.getLineContent(i));
+        }
+
+        const importIndices: number[] = [];
+        const importLines: string[] = [];
+        for (let i = 0; i < lines.length; i++) {
+            const trimmed = lines[i].trim();
+            if (/^import\s+/.test(trimmed)) {
+                importIndices.push(i);
+                importLines.push(lines[i]);
+            }
+        }
+        if (importIndices.length < 2) {
+            return;
+        }
+
+        const startLine = importIndices[0];
+        const endLine = importIndices[importIndices.length - 1];
+        const uniqueSorted = Array.from(new Set(importLines.map(l => l.trimEnd())))
+            .sort((a, b) => a.localeCompare(b));
+
+        const range = Range.create(
+            Position.create(startLine, 0),
+            Position.create(endLine, lines[endLine].length)
+        );
+        editor.executeEdits([{
+            range,
+            newText: uniqueSorted.join('\n')
+        }]);
+        this.messages.info(`Organized ${uniqueSorted.length} import statement(s).`);
     }
 
     private hasActiveEditor(): boolean {

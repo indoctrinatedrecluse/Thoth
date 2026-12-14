@@ -11,7 +11,8 @@ import {
     ScalesStatusBarExtension,
     ScribeFocusTimerExtension,
     TabBadgesExtension,
-    TerminalPresetsExtension
+    TerminalPresetsExtension,
+    ZenPaneDimmerExtension
 } from './ui-extensions';
 import '../../src/browser/style/thoth-ui-extensions.css';
 
@@ -26,7 +27,8 @@ export default new ContainerModule(bind => {
         NotificationToastStylerExtension,
         TerminalPresetsExtension,
         ScribeFocusTimerExtension,
-        QuickCommandDockExtension
+        QuickCommandDockExtension,
+        ZenPaneDimmerExtension
     ];
 
     for (const ExtClass of uiExtensions) {

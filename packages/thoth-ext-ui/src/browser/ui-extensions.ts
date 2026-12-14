@@ -560,3 +560,28 @@ export class QuickCommandDockExtension implements ThothExtensionContribution {
         }
     }
 }
+
+// 11. Zen Inactive Pane Dimmer
+@injectable()
+export class ZenPaneDimmerExtension implements ThothExtensionContribution {
+    getManifest(): ThothExtensionManifest {
+        return {
+            id: '@thoth/ui-zen-dimmer',
+            name: 'Thoth Inactive Pane Dimmer',
+            description: 'Subtly dims unfocused editor split panes so the active file stands out.',
+            kind: 'ui',
+            source: 'thoth-builtin',
+            version: '0.1.0',
+            author: 'Abhishek Mitra (indoctrinatedrecluse)',
+            licensePolicy: { tier: 'pro' }
+        };
+    }
+
+    activate(_context: ThothExtensionContext): void {
+        document.body.classList.add('thoth-zen-dimmer');
+    }
+
+    deactivate(): void {
+        document.body.classList.remove('thoth-zen-dimmer');
+    }
+}

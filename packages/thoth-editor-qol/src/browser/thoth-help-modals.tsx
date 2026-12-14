@@ -30,13 +30,26 @@ const THOTH_DOCS: DocTopic[] = [
         id: 'editor-qol',
         title: 'Text Transforms & Focused Scribe Mode',
         category: 'Core Editor',
-        summary: 'Built-in undo-safe line operations, display toggles, and distraction-free editing.',
+        summary: 'Built-in undo-safe line operations, import organizer, and distraction-free editing.',
         details: [
             'Toggle Word Wrap: Alt+Z',
             'Focused Scribe Mode (Zen): Ctrl+K Z',
+            'Organize & Sort Imports (Java/JS/TS): Shift+Alt+O',
             'Join Selected Lines: Ctrl+J',
             'Font Size Zoom: Ctrl+= / Ctrl+-',
             'Command Palette transforms: Sort Lines, Deduplicate Lines, Trim Trailing Whitespace, UPPER/lower/Title Case'
+        ]
+    },
+    {
+        id: 'ui-extensions',
+        title: 'UI Extensions & Access Guide (Paid Tier)',
+        category: 'UI & Themes',
+        summary: 'Visual enhancements, status bar widgets, and Studios unlocked by USER, DEV, or ADMIN licenses.',
+        details: [
+            'Scales of Ma\'at, Focus Timer (25m), Theme Variant Switcher, File Meta, and Command Dock appear in the bottom Status Bar.',
+            'Zen Inactive Pane Dimmer & Minimap Gold Lens activate automatically when licensed.',
+            'Git Studio (Ctrl+Shift+G) and Extension Sanctuary (Alt+Shift+X) are accessible via shortcuts, View menu, and Status Bar.',
+            'Background Mode Toggle (BG: Particles / Still+Gold / Moving / Off) is always available on the bottom-right Status Bar.'
         ]
     },
     {

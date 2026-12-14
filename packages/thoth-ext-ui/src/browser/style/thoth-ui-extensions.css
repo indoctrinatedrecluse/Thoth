@@ -40,3 +40,9 @@ body.thoth-toast-styler .theia-notification-list-item {
     border: 1px solid rgba(212, 175, 55, 0.35) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
+
+/* 6. Zen Inactive Pane Dimmer */
+body.thoth-zen-dimmer .p-DockPanel-widget:not(.theia-mod-active) .monaco-editor {
+    opacity: 0.78;
+    transition: opacity 160ms ease;
+}

@@ -248,3 +248,8 @@ body.thoth-theme-active ::-webkit-scrollbar-thumb:hover {
     height: 100%;
     opacity: 0.85;
 }
+
+/* Elongate splash screen fade-out slightly for a smoother Thoth reveal */
+.theia-preload {
+    transition: opacity 1.6s ease 0.6s !important;
+}

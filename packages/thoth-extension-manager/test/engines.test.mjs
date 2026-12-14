@@ -65,3 +65,61 @@ test('ThothLicenseGateService blocks pro extensions until entitlement is granted
     gate.revokeEntitlement('thoth.profiler');
     assert.equal(gate.checkEntitlement({ tier: 'pro', featureKey: 'thoth.profiler' }).allowed, false);
 });
+
+test('ThothLicenseGateService gates UI/Studios in Trial & Expired modes while keeping languages & terminal unlocked', () => {
+    const gate = new ThothLicenseGateService();
+
+    const javaManifest = {
+        id: '@thoth/lang-java',
+        name: 'Thoth Java',
+        description: 'Java',
+        kind: 'language',
+        source: 'thoth-builtin',
+        version: '0.1.0'
+    };
+    const terminalManifest = {
+        id: '@thoth/ui-terminal-presets',
+        name: 'Terminal Presets',
+        description: 'Term',
+        kind: 'ui',
+        source: 'thoth-builtin',
+        version: '0.1.0'
+    };
+    const uiManifest = {
+        id: '@thoth/ui-scales-status',
+        name: 'Scales of Maat',
+        description: 'UI',
+        kind: 'ui',
+        source: 'thoth-builtin',
+        version: '0.1.0'
+    };
+    const gitStudioManifest = {
+        id: '@thoth/git-studio',
+        name: 'Git Studio',
+        description: 'Studio',
+        kind: 'tooling',
+        source: 'thoth-builtin',
+        version: '0.1.0'
+    };
+
+    // Trial mode: languages & terminal unlocked; UI & Studios blocked
+    gate.setActiveLicenseTier('trial');
+    assert.equal(gate.checkManifestEntitlement(javaManifest).allowed, true);
+    assert.equal(gate.checkManifestEntitlement(terminalManifest).allowed, true);
+    assert.equal(gate.checkManifestEntitlement(uiManifest).allowed, false);
+    assert.equal(gate.checkManifestEntitlement(gitStudioManifest).allowed, false);
+
+    // Expired mode: languages & terminal unlocked; UI & Studios blocked
+    gate.setActiveLicenseTier('expired');
+    assert.equal(gate.checkManifestEntitlement(javaManifest).allowed, true);
+    assert.equal(gate.checkManifestEntitlement(terminalManifest).allowed, true);
+    assert.equal(gate.checkManifestEntitlement(uiManifest).allowed, false);
+    assert.equal(gate.checkManifestEntitlement(gitStudioManifest).allowed, false);
+
+    // Paid modes (user, dev, admin): everything unlocked
+    for (const tier of ['user', 'dev', 'admin']) {
+        gate.setActiveLicenseTier(tier);
+        assert.equal(gate.checkManifestEntitlement(uiManifest).allowed, true);
+        assert.equal(gate.checkManifestEntitlement(gitStudioManifest).allowed, true);
+    }
+});
