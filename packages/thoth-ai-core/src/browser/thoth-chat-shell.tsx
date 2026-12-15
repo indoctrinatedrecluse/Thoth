@@ -43,6 +43,7 @@ export interface ThothChatShellProps {
     readonly onDeleteArchivedChat: (chatId: string) => void;
     readonly onOpenApiKeys?: () => void;
     readonly onOpenDiff: (event: ChatToolEvent) => void;
+    readonly onReviewAllDiffs?: (writeEvents: ChatToolEvent[]) => void;
     readonly onQueryWorkspaceFiles: (query: string) => Promise<WorkspaceFileEntry[]>;
     readonly onSend: (text: string, mentionedFiles: WorkspaceFileEntry[]) => void;
     readonly onStop?: () => void;
@@ -138,9 +139,9 @@ export const ThothChatShell: React.FC<ThothChatShellProps> = props => {
                             <button
                                 type="button"
                                 className="thoth-diff-btn"
-                                onClick={() => setActiveDiff(ev)}
+                                onClick={() => props.onOpenDiff(ev)}
                             >
-                                Diff
+                                Split Diff
                             </button>
                         )}
                     </div>
@@ -158,19 +159,31 @@ export const ThothChatShell: React.FC<ThothChatShellProps> = props => {
             return null;
         }
         const isOpen = Boolean(expandedSummary[msgId]);
-        const writes = important.filter(t => t.kind === 'write').length;
+        const writeEvents = important.filter(t => t.kind === 'write' && t.filePath);
+        const writes = writeEvents.length;
         const cmds = important.filter(t => t.kind === 'command').length;
 
         return (
             <div className="thoth-bubble-summary">
-                <button
-                    type="button"
-                    className="thoth-bubble-toggle"
-                    onClick={() => setExpandedSummary(s => ({ ...s, [msgId]: !s[msgId] }))}
-                >
-                    <span>{isOpen ? '▾' : '▸'}</span>
-                    <span>Run Summary: {writes} write(s), {cmds} command(s)</span>
-                </button>
+                <div className="thoth-summary-bar">
+                    <button
+                        type="button"
+                        className="thoth-bubble-toggle"
+                        onClick={() => setExpandedSummary(s => ({ ...s, [msgId]: !s[msgId] }))}
+                    >
+                        <span>{isOpen ? '▾' : '▸'}</span>
+                        <span>Run Summary: {writes} write(s), {cmds} command(s)</span>
+                    </button>
+                    {writes > 0 && props.onReviewAllDiffs && (
+                        <button
+                            type="button"
+                            className="thoth-review-btn"
+                            onClick={() => props.onReviewAllDiffs?.(writeEvents)}
+                        >
+                            Review ({writes})
+                        </button>
+                    )}
+                </div>
                 {isOpen && (
                     <ul className="thoth-summary-list">
                         {important.map(item => (
@@ -180,9 +193,9 @@ export const ThothChatShell: React.FC<ThothChatShellProps> = props => {
                                     <button
                                         type="button"
                                         className="thoth-summary-link"
-                                        onClick={() => setActiveDiff(item)}
+                                        onClick={() => props.onOpenDiff(item)}
                                     >
-                                        {item.title} (open diff)
+                                        {item.title} (open split diff)
                                     </button>
                                 ) : (
                                     <span>{item.title} ({item.status})</span>

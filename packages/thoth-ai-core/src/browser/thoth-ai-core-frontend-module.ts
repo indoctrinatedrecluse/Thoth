@@ -7,13 +7,16 @@ import {
     MenuContribution,
     MenuModelRegistry
 } from '@theia/core/lib/common';
-import { CommonMenus } from '@theia/core/lib/browser';
+import { ResourceResolver } from '@theia/core/lib/common/resource';
+import { CommonMenus, WidgetFactory } from '@theia/core/lib/browser';
 import { WebSocketConnectionProvider } from '@theia/core/lib/browser/messaging';
 import {
     AI_CORE_SERVICE_PATH,
     ThothAiCoreBackendService
 } from '../common/ai-types';
 import { ThothApiKeysModalDialog } from './thoth-api-keys-modal';
+import { ThothDiffService, ThothSnapshotResourceResolver } from './thoth-diff-service';
+import { ThothMultiDiffReviewWidget } from './thoth-multi-diff-review-widget';
 import '../../src/browser/style/thoth-ai-core.css';
 
 export const OPEN_API_KEYS_COMMAND: Command = {
@@ -54,6 +57,15 @@ export default new ContainerModule(bind => {
     ).inSingletonScope();
 
     bind(ThothApiKeysModalDialog).toSelf().inSingletonScope();
+    bind(ThothSnapshotResourceResolver).toSelf().inSingletonScope();
+    bind(ResourceResolver).toService(ThothSnapshotResourceResolver);
+    bind(ThothDiffService).toSelf().inSingletonScope();
+    bind(ThothMultiDiffReviewWidget).toSelf();
+    bind(WidgetFactory).toDynamicValue(ctx => ({
+        id: ThothMultiDiffReviewWidget.ID,
+        createWidget: () => ctx.container.get(ThothMultiDiffReviewWidget)
+    })).inSingletonScope();
+
     bind(ThothAiCoreContribution).toSelf().inSingletonScope();
     bind(CommandContribution).toService(ThothAiCoreContribution);
     bind(MenuContribution).toService(ThothAiCoreContribution);

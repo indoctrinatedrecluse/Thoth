@@ -18,11 +18,8 @@ import {
 } from '@thoth/ai-core/lib/common/ai-types';
 import { buildContextHistoryWindow } from '@thoth/ai-core/lib/common/chat-history-limits';
 import { ThothApiKeysModalDialog } from '@thoth/ai-core/lib/browser/thoth-api-keys-modal';
-import {
-    ModelOption,
-    PendingCommandPrompt,
-    ThothChatShell
-} from '@thoth/ai-core/lib/browser/thoth-chat-shell';
+import { ThothChatShell, ModelOption, PendingCommandPrompt } from '@thoth/ai-core/lib/browser/thoth-chat-shell';
+import { ThothDiffService } from '@thoth/ai-core/lib/browser/thoth-diff-service';
 import { AiChatBackendService } from '../common/ai-chat-protocol';
 
 @injectable()
@@ -44,6 +41,9 @@ export class ThothAiChatWidget extends ReactWidget {
 
     @inject(OpenerService)
     protected readonly openerService: OpenerService;
+
+    @inject(ThothDiffService)
+    protected readonly diffService: ThothDiffService;
 
     @inject(EditorManager)
     protected readonly editorManager: EditorManager;
@@ -294,12 +294,7 @@ export class ThothAiChatWidget extends ReactWidget {
     }
 
     private async openWriteDiff(ev: ChatToolEvent): Promise<void> {
-        if (!ev.filePath) {
-            return;
-        }
-        const uri = URI.fromFilePath(ev.filePath);
-        const opener = await this.openerService.getOpener(uri);
-        await opener.open(uri);
+        await this.diffService.openWriteDiff(ev);
     }
 
     protected render(): React.ReactNode {
@@ -361,6 +356,7 @@ export class ThothAiChatWidget extends ReactWidget {
                 }}
                 onOpenApiKeys={() => this.apiKeysModal.open()}
                 onOpenDiff={ev => void this.openWriteDiff(ev)}
+                onReviewAllDiffs={events => void this.diffService.openMultiDiffReview(events)}
                 onQueryWorkspaceFiles={q => this.aiCore.listWorkspaceFiles(ws, q)}
                 onSend={(txt, files) => void this.sendQuery(txt, files)}
                 onStop={() => void this.chatBackend.abortRun(this.activeRunId)}

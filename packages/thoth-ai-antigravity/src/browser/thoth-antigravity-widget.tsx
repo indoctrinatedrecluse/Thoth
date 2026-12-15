@@ -21,6 +21,7 @@ import {
     ThothChatShell,
     PendingCommandPrompt
 } from '@thoth/ai-core/lib/browser/thoth-chat-shell';
+import { ThothDiffService } from '@thoth/ai-core/lib/browser/thoth-diff-service';
 import { ThothNotificationsEngine } from '@thoth/notifications/lib/browser/thoth-notifications-engine';
 import {
     AgyStatusResult,
@@ -49,6 +50,9 @@ export class ThothAntigravityWidget extends ReactWidget {
 
     @inject(OpenerService)
     protected readonly openerService: OpenerService;
+
+    @inject(ThothDiffService)
+    protected readonly diffService: ThothDiffService;
 
     @inject(EditorManager)
     protected readonly editorManager: EditorManager;
@@ -277,12 +281,7 @@ export class ThothAntigravityWidget extends ReactWidget {
     }
 
     private async openWriteDiff(ev: ChatToolEvent): Promise<void> {
-        if (!ev.filePath) {
-            return;
-        }
-        const uri = URI.fromFilePath(ev.filePath);
-        const opener = await this.openerService.getOpener(uri);
-        await opener.open(uri);
+        await this.diffService.openWriteDiff(ev);
     }
 
     protected render(): React.ReactNode {
@@ -345,6 +344,7 @@ export class ThothAntigravityWidget extends ReactWidget {
                         this.update();
                     }}
                     onOpenDiff={ev => void this.openWriteDiff(ev)}
+                    onReviewAllDiffs={events => void this.diffService.openMultiDiffReview(events)}
                     onQueryWorkspaceFiles={q => this.aiCore.listWorkspaceFiles(ws, q)}
                     onSend={(txt, files) => void this.sendPrompt(txt, files)}
                     onStop={() => void this.agyBackend.abortRun(this.activeRunId)}

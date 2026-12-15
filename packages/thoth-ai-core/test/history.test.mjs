@@ -44,3 +44,14 @@ test('buildContextHistoryWindow caps context messages for token efficiency', () 
     assert.equal(window.length, MAX_CONTEXT_MESSAGES);
     assert.equal(window[0].content, `short msg ${30 - MAX_CONTEXT_MESSAGES}`);
 });
+
+import { computeLineDiff } from '../lib/common/line-diff.js';
+
+test('computeLineDiff calculates added, removed, and context lines', () => {
+    const diff = computeLineDiff('a\nb\nc', 'a\nb2\nc\nd');
+    assert.equal(diff.addedCount, 2);
+    assert.equal(diff.removedCount, 1);
+    assert.ok(diff.lines.some(l => l.kind === 'removed' && l.text === 'b'));
+    assert.ok(diff.lines.some(l => l.kind === 'added' && l.text === 'b2'));
+    assert.ok(diff.lines.some(l => l.kind === 'added' && l.text === 'd'));
+});
