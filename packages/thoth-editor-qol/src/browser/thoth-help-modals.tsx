@@ -99,6 +99,16 @@ const THOTH_DOCS: DocTopic[] = [
         ]
     },
     {
+        id: 'api-studio',
+        title: 'Thoth API Studio (Postman / Insomnia Client)',
+        category: 'Web & Full-Stack',
+        summary: 'Feature-packed HTTP client with collections, {{env}} variables, Bearer/Basic/API-Key auth, cookies, and cURL export.',
+        details: [
+            'Open Studio: View -> Thoth API Studio (Postman / Insomnia) or Command Palette (Thoth: Open API Studio)',
+            'Supports GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS, Params/Headers/JSON/Form-Encoded bodies, {{variable}} environment interpolation, persistent history & collections, parsed Set-Cookie table, and cURL export (Paid License).'
+        ]
+    },
+    {
         id: 'git-studio',
         title: 'Visual Git Studio',
         category: 'Version Control',

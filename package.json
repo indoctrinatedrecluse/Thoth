@@ -15,7 +15,7 @@
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "build:packages": "npm run build --workspace=@thoth/extension-manager --workspace=@thoth/notifications --workspace=@thoth/theme-obsidian-gold --workspace=@thoth/editor-qol --workspace=@thoth/lang-java --workspace=@thoth/lang-jsts --workspace=@thoth/lang-cpp --workspace=@thoth/lang-python --workspace=@thoth/lang-rust --workspace=@thoth/lang-go --workspace=@thoth/lang-markdown --workspace=@thoth/lang-extra --workspace=@thoth/java-ide --workspace=@thoth/git-studio --workspace=@thoth/ext-functional --workspace=@thoth/ext-ui --workspace=@thoth/ai-core --workspace=@thoth/ai-chat --workspace=@thoth/ai-antigravity --workspace=@thoth/updater --workspace=@thoth/ext-ide-pro --workspace=@thoth/web-studio",
+    "build:packages": "npm run build --workspace=@thoth/extension-manager --workspace=@thoth/notifications --workspace=@thoth/theme-obsidian-gold --workspace=@thoth/editor-qol --workspace=@thoth/lang-java --workspace=@thoth/lang-jsts --workspace=@thoth/lang-cpp --workspace=@thoth/lang-python --workspace=@thoth/lang-rust --workspace=@thoth/lang-go --workspace=@thoth/lang-markdown --workspace=@thoth/lang-extra --workspace=@thoth/java-ide --workspace=@thoth/git-studio --workspace=@thoth/ext-functional --workspace=@thoth/ext-ui --workspace=@thoth/ai-core --workspace=@thoth/ai-chat --workspace=@thoth/ai-antigravity --workspace=@thoth/updater --workspace=@thoth/ext-ide-pro --workspace=@thoth/web-studio --workspace=@thoth/api-studio",
     "build:app": "npm run build --workspace=@thoth/electron-app",
     "start": "npm run start --workspace=@thoth/electron-app",
     "rebuild:electron": "npm run rebuild --workspace=@thoth/electron-app",

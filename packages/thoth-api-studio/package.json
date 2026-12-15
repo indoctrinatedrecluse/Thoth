@@ -1,0 +1,25 @@
+{
+  "name": "@thoth/api-studio",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth API Studio: Postman/Insomnia-style HTTP client with collections, environments, auth, cookies, and cURL export",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/api-studio-protocol.js",
+  "types": "lib/common/api-studio-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "node --test test/api-studio.test.mjs",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-api-studio-frontend-module",
+      "backend": "lib/node/thoth-api-studio-backend-module"
+    }
+  ]
+}

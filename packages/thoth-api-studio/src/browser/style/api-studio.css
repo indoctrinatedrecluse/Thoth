@@ -1,0 +1,293 @@
+.thoth-api-root {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    background: var(--thoth-obsidian, #0b0d14);
+    color: var(--theia-foreground, #f4ebd0);
+    overflow: hidden;
+}
+
+.thoth-api-gated {
+    margin: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #121828;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.thoth-api-gated h3 {
+    margin: 0 0 8px 0;
+    color: #f5d061;
+}
+
+.thoth-api-sidebar {
+    background: #0e1320;
+    border-right: 1px solid rgba(212, 175, 55, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.thoth-api-env-bar {
+    display: flex;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.thoth-api-env-bar select {
+    flex: 1;
+}
+
+.thoth-api-side-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.thoth-api-side-tabs button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #b8ad90;
+    padding: 7px 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.thoth-api-side-tabs button.active {
+    color: #f5d061;
+    border-bottom: 2px solid #d4af37;
+    font-weight: 600;
+}
+
+.thoth-api-side-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.thoth-api-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #d4af37;
+    margin: 6px 0 4px 0;
+    text-transform: uppercase;
+}
+
+.thoth-api-req-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    cursor: pointer;
+}
+
+.thoth-api-req-item:hover,
+.thoth-api-req-item.selected {
+    background: rgba(212, 175, 55, 0.14);
+}
+
+.thoth-api-req-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.thoth-api-hist-meta {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.thoth-method {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+.m-GET { color: #2dd4bf; }
+.m-POST { color: #f5d061; }
+.m-PUT { color: #60a5fa; }
+.m-PATCH { color: #c084fc; }
+.m-DELETE { color: #f87171; }
+.m-HEAD, .m-OPTIONS { color: #94a3b8; }
+
+.thoth-api-main {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.thoth-api-name-row {
+    display: flex;
+    gap: 8px;
+}
+
+.thoth-api-name-input {
+    flex: 1;
+    font-weight: 600;
+}
+
+.thoth-api-url-bar {
+    display: flex;
+    gap: 6px;
+}
+
+.thoth-method-select {
+    width: 105px;
+    font-weight: 700;
+}
+
+.thoth-api-url-input {
+    flex: 1;
+}
+
+.thoth-api-send-btn {
+    min-width: 84px;
+    font-weight: 700;
+}
+
+.thoth-api-subtabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 6px;
+}
+
+.thoth-api-subtabs button {
+    background: #121828;
+    color: #f4ebd0;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    cursor: pointer;
+}
+
+.thoth-api-subtabs button.active {
+    background: #d4af37;
+    color: #0b0d14;
+    font-weight: 600;
+}
+
+.thoth-api-req-body {
+    min-height: 150px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #121828;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.thoth-api-kv table,
+.thoth-api-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+}
+
+.thoth-api-kv td,
+.thoth-api-table td,
+.thoth-api-table th {
+    padding: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: left;
+}
+
+.thoth-api-kv input.theia-input {
+    width: 100%;
+}
+
+.thoth-api-auth-panel,
+.thoth-api-body-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.thoth-api-basic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.thoth-api-body-modes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.thoth-api-editor {
+    width: 100%;
+    min-height: 120px;
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.thoth-api-response-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #121828;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 8px;
+    padding: 8px;
+    gap: 8px;
+}
+
+.thoth-api-res-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.thoth-api-res-metrics {
+    display: flex;
+    gap: 10px;
+    font-size: 11.5px;
+    align-items: center;
+}
+
+.thoth-api-status {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.thoth-api-status.ok {
+    background: rgba(45, 212, 191, 0.18);
+    color: #2dd4bf;
+}
+
+.thoth-api-status.err {
+    background: rgba(248, 113, 113, 0.18);
+    color: #f87171;
+}
+
+.thoth-api-res-body {
+    flex: 1;
+    overflow: auto;
+}
+
+.thoth-api-pre {
+    margin: 0;
+    font-family: monospace;
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.thoth-api-empty {
+    opacity: 0.7;
+    font-size: 12px;
+}
