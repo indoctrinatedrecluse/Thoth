@@ -1,6 +1,6 @@
 {
   "name": "@thoth/electron-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "main": "lib/backend/electron-main.js",
   "description": "Thoth IDE Electron distribution",
@@ -51,6 +51,7 @@
     "@thoth/ext-ui": "0.1.0",
     "@thoth/extension-manager": "0.1.0",
     "@thoth/git-studio": "0.1.0",
+    "@thoth/infra-studio": "0.2.0",
     "@thoth/java-ide": "0.1.0",
     "@thoth/lang-cpp": "0.1.0",
     "@thoth/lang-extra": "0.1.0",
@@ -125,7 +126,12 @@
     }
   },
   "theiaPluginsDir": "../../plugins",
-  "theiaPlugins": {},
+  "theiaPlugins": {
+    "redhat.java": "https://open-vsx.org/api/redhat/java/1.60.2026121108/file/redhat.java-1.60.2026121108.vsix",
+    "vscjava.vscode-maven": "https://open-vsx.org/api/vscjava/vscode-maven/0.45.3/file/vscjava.vscode-maven-0.45.3.vsix",
+    "vscjava.vscode-java-debug": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.60.0/file/vscjava.vscode-java-debug-0.60.0.vsix",
+    "ms-vscode.js-debug": "https://open-vsx.org/api/ms-vscode/js-debug/1.151.0/file/ms-vscode.js-debug-1.151.0.vsix"
+  },
   "devDependencies": {
     "electron": "45.4.1"
   }

@@ -105,6 +105,69 @@ export function registerStackLanguagesAndSnippets(): void {
             provideDocumentSymbols: model => extractDocumentSymbols(langId, model.getLinesContent())
         });
     }
+
+    // Register Code Actions / Quick Fixes (Ctrl+. Lightbulb)
+    for (const langId of ['typescript', 'typescriptreact', 'javascript', 'javascriptreact', 'java']) {
+        monaco.languages.registerCodeActionProvider(langId, {
+            provideCodeActions: (model, range, context) => {
+                const actions: monaco.languages.CodeAction[] = [];
+                const lineText = model.getLineContent(range.startLineNumber);
+
+                for (const marker of context.markers) {
+                    if (/';'\s*expected/i.test(marker.message)) {
+                        actions.push({
+                            title: 'Thoth Fix: Insert missing semicolon',
+                            kind: 'quickfix',
+                            diagnostics: [marker],
+                            isPreferred: true,
+                            edit: {
+                                edits: [{
+                                    resource: model.uri,
+                                    versionId: model.getVersionId(),
+                                    textEdit: {
+                                        range: new monaco.Range(range.startLineNumber, lineText.length + 1, range.startLineNumber, lineText.length + 1),
+                                        text: ';'
+                                    }
+                                }]
+                            }
+                        });
+                    }
+                    if (langId !== 'java') {
+                        actions.push({
+                            title: 'Thoth Fix: Suppress with // @ts-expect-error',
+                            kind: 'quickfix',
+                            diagnostics: [marker],
+                            edit: {
+                                edits: [{
+                                    resource: model.uri,
+                                    versionId: model.getVersionId(),
+                                    textEdit: {
+                                        range: new monaco.Range(range.startLineNumber, 1, range.startLineNumber, 1),
+                                        text: '// @ts-expect-error\n'
+                                    }
+                                }]
+                            }
+                        });
+                    }
+                }
+
+                actions.push({
+                    title: 'Thoth: Organize & Sort Imports',
+                    kind: 'source.organizeImports',
+                    command: { id: 'thoth.qol.organizeImports', title: 'Organize Imports' }
+                });
+                if (langId !== 'java') {
+                    actions.push({
+                        title: 'Thoth: Format File with Prettier',
+                        kind: 'source.fixAll',
+                        command: { id: 'thoth.webStudio.formatPrettier', title: 'Format with Prettier' }
+                    });
+                }
+
+                return { actions, dispose: () => {} };
+            }
+        });
+    }
 }
 
 function extractDocumentSymbols(langId: string, lines: string[]): monaco.languages.DocumentSymbol[] {

@@ -1,0 +1,25 @@
+{
+  "name": "@thoth/infra-studio",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Thoth Database & SQL Studio + Docker & Compose Studio",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/infra-studio-protocol.js",
+  "types": "lib/common/infra-studio-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/extension-manager": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-infra-studio-frontend-module",
+      "backend": "lib/node/thoth-infra-studio-backend-module"
+    }
+  ]
+}

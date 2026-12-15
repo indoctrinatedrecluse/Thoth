@@ -186,6 +186,7 @@ export class AntigravityBackendServiceImpl implements AntigravityBackendService 
         let fullContent = '';
         let fullReasoning = '';
         const toolEvents: ChatToolEvent[] = [];
+        const writeSnapshots = new Map<string, { filePath?: string; beforeContent?: string }>();
         const pendingRpc = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
 
         const sendRpc = (method: string, params: unknown): Promise<unknown> => {
@@ -242,6 +243,8 @@ export class AntigravityBackendServiceImpl implements AntigravityBackendService 
                             title?: string;
                             kind?: string;
                             status?: string;
+                            locations?: Array<{ path?: string }>;
+                            rawInput?: Record<string, unknown>;
                         };
                         if (update.sessionUpdate === 'agent_message_chunk' && update.content?.text) {
                             fullContent += update.content.text;
@@ -250,11 +253,43 @@ export class AntigravityBackendServiceImpl implements AntigravityBackendService 
                             fullReasoning += update.content.text;
                             this.client?.onReasoningDelta(req.runId, update.content.text);
                         } else if (update.sessionUpdate === 'tool_call' || update.sessionUpdate === 'tool_call_update') {
+                            const callId = update.toolCallId ?? `acp-${toolEvents.length}`;
+                            const isEdit = update.kind === 'edit';
+                            let snap = writeSnapshots.get(callId);
+                            const rawPath = update.locations?.[0]?.path
+                                ?? (typeof update.rawInput?.path === 'string' ? update.rawInput.path : undefined)
+                                ?? (typeof update.rawInput?.file_path === 'string' ? update.rawInput.file_path : undefined)
+                                ?? (typeof update.rawInput?.TargetFile === 'string' ? update.rawInput.TargetFile : undefined);
+                            const resolvedPath = rawPath
+                                ? (path.isAbsolute(rawPath) ? rawPath : (req.workspacePath ? path.join(req.workspacePath, rawPath) : rawPath))
+                                : snap?.filePath;
+
+                            if (isEdit && !snap) {
+                                let beforeContent: string | undefined;
+                                if (resolvedPath && fs.existsSync(resolvedPath)) {
+                                    try { beforeContent = fs.readFileSync(resolvedPath, 'utf8'); } catch { /* ignore */ }
+                                } else {
+                                    beforeContent = '';
+                                }
+                                snap = { filePath: resolvedPath, beforeContent };
+                                writeSnapshots.set(callId, snap);
+                            } else if (snap && !snap.filePath && resolvedPath) {
+                                snap.filePath = resolvedPath;
+                            }
+
+                            let afterContent: string | undefined;
+                            if (isEdit && update.status === 'completed' && resolvedPath && fs.existsSync(resolvedPath)) {
+                                try { afterContent = fs.readFileSync(resolvedPath, 'utf8'); } catch { /* ignore */ }
+                            }
+
                             const ev: ChatToolEvent = {
-                                id: update.toolCallId ?? `acp-${toolEvents.length}`,
-                                kind: update.kind === 'edit' ? 'write' : update.kind === 'execute' ? 'command' : 'tool',
+                                id: callId,
+                                kind: isEdit ? 'write' : update.kind === 'execute' ? 'command' : 'tool',
                                 title: update.title ?? 'ACP Tool',
                                 detail: JSON.stringify(update, null, 2),
+                                filePath: isEdit ? resolvedPath : undefined,
+                                beforeContent: snap?.beforeContent,
+                                afterContent,
                                 status: update.status === 'completed' ? 'success' : update.status === 'failed' ? 'error' : 'running'
                             };
                             const idx = toolEvents.findIndex(t => t.id === ev.id);
