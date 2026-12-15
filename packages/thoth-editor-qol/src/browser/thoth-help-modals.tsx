@@ -88,6 +88,17 @@ const THOTH_DOCS: DocTopic[] = [
         ]
     },
     {
+        id: 'web-studio',
+        title: 'Web & Full-Stack Studio (Browser, Live Reload, Endpoints & Tests)',
+        category: 'Web & Full-Stack',
+        summary: 'Live Reload/Hotwire for Java & JS, Internal Chromium Browser, Prettier/TS Diagnostics, Endpoint Studio & Test Explorer.',
+        details: [
+            'Open Studio: View -> Web & Full-Stack Studio (or Command Palette: Thoth: Open Internal Chromium Browser / Toggle Live Reload / Open Endpoint Studio / Open Test Explorer)',
+            'Live Reload & Formatting (Free): Chokidar + WebSocket hot-reload with incremental mvn compile / gradle classes on .java edits, plus Thoth: Format Active File (Prettier) and Thoth: Check JS/TS Compiler Diagnostics.',
+            'Internal Browser, Endpoint Studio & Test Explorer (Paid License): Embedded Chromium webview with Desktop/Tablet/Mobile viewports, Spring/Express/Next route scanner + REST client + Java DTO -> TS generator, and Maven/Gradle/Vitest/Node test runner.'
+        ]
+    },
+    {
         id: 'git-studio',
         title: 'Visual Git Studio',
         category: 'Version Control',

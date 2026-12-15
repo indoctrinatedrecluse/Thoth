@@ -50,6 +50,7 @@
     "@thoth/notifications": "0.1.0",
     "@thoth/theme-obsidian-gold": "0.1.0",
     "@thoth/updater": "0.1.0",
+    "@thoth/web-studio": "0.1.0",
     "@vscode/windows-ca-certs": "^0.3.4"
   },
   "scripts": {
@@ -91,7 +92,10 @@
           "uriScheme": "thoth",
           "windowOptions": {
             "title": "Thoth IDE",
-            "icon": "resources/icons/thoth-icon.ico"
+            "icon": "resources/icons/thoth-icon.ico",
+            "webPreferences": {
+              "webviewTag": true
+            }
           },
           "splashScreenOptions": {
             "content": "resources/icons/thoth-icon.svg",

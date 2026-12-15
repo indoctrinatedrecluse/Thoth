@@ -1,0 +1,36 @@
+{
+  "name": "@thoth/web-studio",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thoth Web & Full-Stack Studio: Live Reload/Hotwire, Internal Chromium Browser, TS/Prettier, Endpoint Studio & Test Explorer",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/web-studio-protocol.js",
+  "types": "lib/common/web-studio-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "node --test test/web-studio.test.mjs",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/filesystem": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/extension-manager": "0.1.0",
+    "@thoth/notifications": "0.1.0",
+    "chokidar": "^3.6.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.9.3",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.14"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-web-studio-frontend-module",
+      "backend": "lib/node/thoth-web-studio-backend-module"
+    }
+  ]
+}
