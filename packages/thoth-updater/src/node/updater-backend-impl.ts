@@ -125,35 +125,18 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
             fs.writeFileSync(destPath, Buffer.concat(chunks));
             this.client?.onDownloadProgress(100, downloaded, totalBytes || downloaded);
 
-            // Launch installer detached via PowerShell (never use `timeout`, which fails with stdio: 'ignore')
-            if (process.platform === 'win32') {
-                const escaped = destPath.replace(/'/g, "''");
-                const child = spawn(
-                    'powershell.exe',
-                    [
-                        '-NoProfile',
-                        '-WindowStyle', 'Hidden',
-                        '-Command',
-                        `Start-Sleep -Seconds 2; Start-Process -FilePath '${escaped}' -ArgumentList '/update'`
-                    ],
-                    { detached: true, stdio: 'ignore', windowsHide: true }
-                );
-                child.unref();
-            } else {
-                const child = spawn(destPath, [], {
-                    detached: true,
-                    stdio: 'ignore',
-                    windowsHide: true
-                });
-                child.unref();
-            }
-
-            // Close IDE shortly after returning response so the installer can replace binaries cleanly
-            setTimeout(() => process.exit(0), 750);
+            // Launch the GUI installer directly as a detached process (ThothSetupUI handles closing Thoth IDE)
+            const args = process.platform === 'win32' ? ['/update'] : [];
+            const child = spawn(destPath, args, {
+                detached: true,
+                stdio: 'ignore',
+                windowsHide: false
+            });
+            child.unref();
 
             return {
                 success: true,
-                message: `Downloaded to ${destPath}. Closing Thoth IDE and launching installer...`
+                message: `Downloaded to ${destPath}. Launching installer and closing Thoth IDE...`
             };
         } catch (err) {
             return {

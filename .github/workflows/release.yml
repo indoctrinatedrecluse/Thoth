@@ -50,8 +50,8 @@ jobs:
             --set-version-string "ProductName" "Thoth IDE" `
             --set-version-string "FileDescription" "Thoth IDE" `
             --set-version-string "CompanyName" "Abhishek Mitra (indoctrinatedrecluse)" `
-            --set-file-version "0.2.1" `
-            --set-product-version "0.2.1"
+            --set-file-version "0.2.2" `
+            --set-product-version "0.2.2"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Copy-Item "apps\electron-app\package.json" "dist\win-unpacked\resources\app\" -Force
           Copy-Item "LICENSE" "dist\win-unpacked\resources\app\THOTH-LICENSE" -Force
@@ -102,7 +102,7 @@ jobs:
           $tag = "${{ github.ref_name }}"
           gh release delete $tag --yes 2>$null
           gh release create $tag `
-            "dist/Thoth-IDE-Setup-0.2.1.exe" `
+            "dist/Thoth-IDE-Setup-0.2.2.exe" `
             "dist/Thoth-IDE-Portable-$tag.zip" `
             --title "Thoth IDE $tag" `
             --generate-notes

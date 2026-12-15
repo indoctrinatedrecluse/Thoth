@@ -1,6 +1,6 @@
 {
   "name": "thoth-ide",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "Thoth IDE — Industry-grade Java IDE with Egyptian mythological theming",
   "author": "Abhishek Mitra (indoctrinatedrecluse)",

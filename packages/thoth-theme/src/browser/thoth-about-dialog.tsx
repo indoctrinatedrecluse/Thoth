@@ -31,7 +31,7 @@ export class ThothAboutDialog extends AboutDialog {
                     </div>
                 </div>
                 <div className="thoth-about-details">
-                    <p><strong>Version:</strong> {this.applicationInfo?.version ?? '0.2.1'}</p>
+                    <p><strong>Version:</strong> {this.applicationInfo?.version ?? '0.2.2'}</p>
                     <p><strong>Author:</strong> Abhishek Mitra (indoctrinatedrecluse)</p>
                     <p>
                         <strong>GitHub:</strong>{' '}

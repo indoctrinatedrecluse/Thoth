@@ -190,6 +190,9 @@ export class ThothUpdaterModalDialog extends AbstractDialog<void> {
                             this.downloading = false;
                             this.statusMessage = installRes.message;
                             this.renderContent();
+                            if (installRes.success) {
+                                window.setTimeout(() => window.close(), 1200);
+                            }
                         }}
                     >
                         {this.downloading ? 'Downloading Update...' : `Download & Install v${res.latestVersion}`}
