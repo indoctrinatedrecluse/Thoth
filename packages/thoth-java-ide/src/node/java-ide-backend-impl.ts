@@ -1,4 +1,5 @@
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
@@ -147,6 +148,55 @@ export class JavaIdeBackendServiceImpl implements JavaIdeBackendService {
         args.push('-cp', cp, targetMain);
 
         return this.execCommand(workspacePath, 'java', args, false);
+    }
+
+    async runSingleFile(filePath: string, debugPort?: number): Promise<JavaExecutionResult> {
+        if (!filePath || !fs.existsSync(filePath)) {
+            return {
+                success: false,
+                exitCode: 1,
+                command: `java "${filePath}"`,
+                stdout: '',
+                stderr: `File not found: ${filePath}`,
+                durationMs: 0
+            };
+        }
+
+        const start = Date.now();
+        const cwd = path.dirname(filePath);
+        const content = fs.readFileSync(filePath, 'utf8');
+        const pkgMatch = content.match(/^\s*package\s+([a-zA-Z0-9_.]+)\s*;/m);
+        const clsMatch = content.match(/\b(?:public\s+)?class\s+([A-Za-z_][A-Za-z0-9_]*)/);
+        const className = clsMatch?.[1] ?? path.basename(filePath, '.java');
+        const fqcn = pkgMatch ? `${pkgMatch[1]}.${className}` : className;
+
+        const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'thoth-java-single-'));
+        try {
+            const compileRes = await this.execCommand(cwd, 'javac', ['-d', tmpOut, filePath], false);
+            if (!compileRes.success) {
+                return {
+                    ...compileRes,
+                    durationMs: Date.now() - start
+                };
+            }
+
+            const args: string[] = [];
+            if (debugPort) {
+                args.push(`-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:${debugPort}`);
+            }
+            args.push('-cp', tmpOut, fqcn);
+            const runRes = await this.execCommand(cwd, 'java', args, false);
+            return {
+                ...runRes,
+                durationMs: Date.now() - start
+            };
+        } finally {
+            try {
+                fs.rmSync(tmpOut, { recursive: true, force: true });
+            } catch {
+                // Ignore temp cleanup errors
+            }
+        }
     }
 
     private findJavaFiles(dir: string, acc: string[] = []): string[] {

@@ -16,6 +16,7 @@
     "@theia/debug": "1.78.0",
     "@theia/editor": "1.78.0",
     "@theia/filesystem": "1.78.0",
+    "@theia/navigator": "1.78.0",
     "@theia/output": "1.78.0",
     "@theia/workspace": "1.78.0",
     "@thoth/extension-manager": "0.1.0"

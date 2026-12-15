@@ -24,4 +24,5 @@ export interface JavaIdeBackendService {
     inspectWorkspace(workspacePath: string): Promise<JavaProjectInfo>;
     buildProject(workspacePath: string): Promise<JavaExecutionResult>;
     runProject(workspacePath: string, mainClass?: string, debugPort?: number): Promise<JavaExecutionResult>;
+    runSingleFile(filePath: string, debugPort?: number): Promise<JavaExecutionResult>;
 }

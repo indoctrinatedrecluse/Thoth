@@ -5,7 +5,9 @@ import {
     CommandRegistry,
     MenuContribution,
     MenuModelRegistry,
-    MessageService
+    MessageService,
+    SelectionService,
+    UriSelection
 } from '@theia/core/lib/common';
 import {
     CommonMenus,
@@ -18,9 +20,10 @@ import {
 } from '@theia/core/lib/browser/shell/tab-bar-toolbar';
 import { FileDialogService } from '@theia/filesystem/lib/browser';
 import { FileService } from '@theia/filesystem/lib/browser/file-service';
+import { NavigatorContextMenu } from '@theia/navigator/lib/browser/navigator-contribution';
 import { WorkspaceService } from '@theia/workspace/lib/browser';
 import { OutputChannelManager } from '@theia/output/lib/browser/output-channel';
-import { EditorWidget } from '@theia/editor/lib/browser';
+import { EDITOR_CONTEXT_MENU, EditorManager, EditorWidget } from '@theia/editor/lib/browser';
 import { DebugSessionManager } from '@theia/debug/lib/browser/debug-session-manager';
 import { BreakpointManager } from '@theia/debug/lib/browser/breakpoint/breakpoint-manager';
 import {
@@ -51,6 +54,12 @@ export namespace ThothJavaCommands {
         category: 'Thoth Java',
         label: 'Debug Java Project (Breakpoints / JDWP)',
         iconClass: 'codicon codicon-debug-alt'
+    };
+    export const RUN_SINGLE_FILE: Command = {
+        id: 'thoth.java.runSingleFile',
+        category: 'Thoth Java',
+        label: 'Run This Java File',
+        iconClass: 'codicon codicon-play-circle'
     };
     export const OPEN_JAVA_PROJECT: Command = {
         id: 'thoth.project.openJava',
@@ -88,6 +97,12 @@ export class ThothJavaIdeContribution
 
     @inject(WorkspaceService)
     protected readonly workspaceService: WorkspaceService;
+
+    @inject(EditorManager)
+    protected readonly editorManager: EditorManager;
+
+    @inject(SelectionService)
+    protected readonly selectionService: SelectionService;
 
     @inject(FileDialogService)
     protected readonly fileDialogService: FileDialogService;
@@ -135,6 +150,11 @@ export class ThothJavaIdeContribution
         registry.registerCommand(ThothJavaCommands.DEBUG_PROJECT, {
             execute: () => void this.executeDebug()
         });
+        registry.registerCommand(ThothJavaCommands.RUN_SINGLE_FILE, {
+            execute: () => void this.executeRunSingleFile(),
+            isVisible: () => Boolean(this.resolveTargetJavaFile()),
+            isEnabled: () => Boolean(this.resolveTargetJavaFile())
+        });
 
         registry.registerCommand(ThothJavaCommands.OPEN_JAVA_PROJECT, {
             execute: () => void this.openProjectWithValidation('Java', [])
@@ -171,6 +191,16 @@ export class ThothJavaIdeContribution
             label: 'Open JS / TS Project...',
             order: '2_jsts'
         });
+        menus.registerMenuAction([...EDITOR_CONTEXT_MENU, 'thoth_java'], {
+            commandId: ThothJavaCommands.RUN_SINGLE_FILE.id,
+            label: 'Run This Java File',
+            order: '1_run_java_file'
+        });
+        menus.registerMenuAction(NavigatorContextMenu.NAVIGATION, {
+            commandId: ThothJavaCommands.RUN_SINGLE_FILE.id,
+            label: 'Run This Java File',
+            order: '1_run_java_file'
+        });
     }
 
     registerKeybindings(keybindings: KeybindingRegistry): void {
@@ -194,6 +224,13 @@ export class ThothJavaIdeContribution
             widget.editor.uri.path.ext.toLowerCase() === '.java';
 
         toolbar.registerItem({
+            id: ThothJavaCommands.RUN_SINGLE_FILE.id,
+            command: ThothJavaCommands.RUN_SINGLE_FILE.id,
+            tooltip: 'Run This Java File',
+            isVisible: isJavaWidget,
+            priority: 9
+        });
+        toolbar.registerItem({
             id: ThothJavaCommands.BUILD_PROJECT.id,
             command: ThothJavaCommands.BUILD_PROJECT.id,
             tooltip: 'Build Java / Maven / Gradle Project (Ctrl+Shift+B)',
@@ -214,6 +251,39 @@ export class ThothJavaIdeContribution
             isVisible: isJavaWidget,
             priority: 12
         });
+    }
+
+    private resolveTargetJavaFile(): string | undefined {
+        const selectedUri = UriSelection.getUri(this.selectionService.selection);
+        if (selectedUri && selectedUri.path.ext.toLowerCase() === '.java') {
+            return selectedUri.path.fsPath();
+        }
+        const active = this.editorManager.currentEditor;
+        if (active && active.editor.uri.path.ext.toLowerCase() === '.java') {
+            return active.editor.uri.path.fsPath();
+        }
+        return undefined;
+    }
+
+    private async executeRunSingleFile(): Promise<void> {
+        const targetPath = this.resolveTargetJavaFile();
+        if (!targetPath) {
+            this.messages.warn('Select or open a .java file to run.');
+            return;
+        }
+        const active = this.editorManager.currentEditor;
+        if (active && active.editor.uri.path.fsPath() === targetPath && active.saveable.dirty) {
+            try {
+                await active.saveable.save();
+            } catch {
+                // Proceed even if save fails
+            }
+        }
+        const channel = this.outputManager.getChannel('Thoth Java');
+        channel.show({ preserveFocus: true });
+        channel.appendLine(`[Thoth Java] Running individual file: ${targetPath}`);
+        const result = await this.backend.runSingleFile(targetPath);
+        this.logExecutionResult(channel, 'Run File', result);
     }
 
     private getWorkspaceFsPath(): string | undefined {
