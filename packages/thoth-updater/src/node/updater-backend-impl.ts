@@ -125,11 +125,17 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
             fs.writeFileSync(destPath, Buffer.concat(chunks));
             this.client?.onDownloadProgress(100, downloaded, totalBytes || downloaded);
 
-            // Launch installer after a 2-second delay (hidden) so locked app binaries can exit cleanly
+            // Launch installer detached via PowerShell (never use `timeout`, which fails with stdio: 'ignore')
             if (process.platform === 'win32') {
+                const escaped = destPath.replace(/'/g, "''");
                 const child = spawn(
-                    'cmd.exe',
-                    ['/c', `timeout /t 2 /nobreak >nul & start "" "${destPath}" /S`],
+                    'powershell.exe',
+                    [
+                        '-NoProfile',
+                        '-WindowStyle', 'Hidden',
+                        '-Command',
+                        `Start-Sleep -Seconds 2; Start-Process -FilePath '${escaped}' -ArgumentList '/update'`
+                    ],
                     { detached: true, stdio: 'ignore', windowsHide: true }
                 );
                 child.unref();
@@ -142,9 +148,12 @@ export class ThothUpdaterBackendServiceImpl implements ThothUpdaterBackendServic
                 child.unref();
             }
 
+            // Close IDE shortly after returning response so the installer can replace binaries cleanly
+            setTimeout(() => process.exit(0), 750);
+
             return {
                 success: true,
-                message: `Downloaded to ${destPath}. Installer will start in 2s; close Thoth IDE if prompted, and temp files will be cleaned up on restart.`
+                message: `Downloaded to ${destPath}. Closing Thoth IDE and launching installer...`
             };
         } catch (err) {
             return {

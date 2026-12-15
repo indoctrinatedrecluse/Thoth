@@ -36,16 +36,24 @@ namespace ThothSetup
         public static void Main(string[] args)
         {
             var app = new SetupApp();
-            if (args.Length > 0 && args[0].Equals("/uninstall", StringComparison.OrdinalIgnoreCase))
+            bool isUninstall = false;
+            bool isAutoUpdate = false;
+            string assetsDir = AppDomain.CurrentDomain.BaseDirectory;
+
+            foreach (var arg in args)
+            {
+                if (arg.Equals("/uninstall", StringComparison.OrdinalIgnoreCase)) isUninstall = true;
+                else if (arg.Equals("/update", StringComparison.OrdinalIgnoreCase) || arg.Equals("/S", StringComparison.OrdinalIgnoreCase)) isAutoUpdate = true;
+                else if (Directory.Exists(arg)) assetsDir = arg;
+            }
+
+            if (isUninstall)
             {
                 app.Run(CreateUninstallWindow());
             }
             else
             {
-                string assetsDir = args.Length > 0 && Directory.Exists(args[0])
-                    ? args[0]
-                    : AppDomain.CurrentDomain.BaseDirectory;
-                app.Run(CreateInstallWindow(assetsDir));
+                app.Run(CreateInstallWindow(assetsDir, isAutoUpdate));
             }
         }
 
@@ -86,7 +94,7 @@ namespace ThothSetup
             return win;
         }
 
-        private static Window CreateInstallWindow(string assetsDir)
+        private static Window CreateInstallWindow(string assetsDir, bool isAutoUpdate)
         {
             string iconPath = System.IO.Path.Combine(assetsDir, "thoth-icon.ico");
             string videoPath = System.IO.Path.Combine(assetsDir, "thoth-installer-bg.mp4");
@@ -258,6 +266,16 @@ namespace ThothSetup
             string defaultDir = System.IO.Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Programs", "ThothIDE");
+            try
+            {
+                using (var existingKey = Registry.CurrentUser.OpenSubKey(@"Software\ThothIDE"))
+                {
+                    var savedDir = existingKey != null ? existingKey.GetValue("InstallDir") as string : null;
+                    if (!string.IsNullOrWhiteSpace(savedDir))
+                        defaultDir = savedDir;
+                }
+            }
+            catch { }
 
             var dirGrid = new Grid { Margin = new Thickness(0, 0, 0, 14) };
             dirGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -583,6 +601,11 @@ namespace ThothSetup
                     cancelBtn.IsEnabled = true;
                 }
             };
+
+            if (isAutoUpdate)
+            {
+                win.Loaded += (s, e) => installBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            }
 
             return win;
         }

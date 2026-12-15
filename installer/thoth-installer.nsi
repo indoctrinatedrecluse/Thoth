@@ -20,6 +20,8 @@ VIAddVersionKey "FileDescription" "${PRODUCT_NAME} Setup"
 VIAddVersionKey "FileVersion" "${PRODUCT_VERSION}"
 VIAddVersionKey "ProductVersion" "${PRODUCT_VERSION}"
 
+!include "FileFunc.nsh"
+
 Section "LaunchThothSetup"
   InitPluginsDir
   SetOutPath "$PLUGINSDIR"
@@ -30,5 +32,6 @@ Section "LaunchThothSetup"
   File "..\LICENSE"
   File "/oname=ThothIDE-payload.zip" "..\dist\ThothIDE-payload.zip"
 
-  ExecWait '"$PLUGINSDIR\ThothSetupUI.exe" "$PLUGINSDIR"'
+  ${GetParameters} $R0
+  ExecWait '"$PLUGINSDIR\ThothSetupUI.exe" "$PLUGINSDIR" $R0'
 SectionEnd
