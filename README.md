@@ -15,7 +15,7 @@
 
 ## 📜 Project Brief
 
-**Thoth IDE** combines full-featured Java and polyglot development tooling with a bold visual identity inspired by **Thoth** (Egyptian deity of wisdom, writing, and knowledge). Built on a 24-package modular Eclipse Theia & Electron monorepo, Thoth pairs **Obsidian & Gold themes, hardware-decoded video/particle canvases, and custom Crane/Ibis branding** with an industry-grade editor, **ConPTY** terminal, **Visual Git Studio**, **Java/Maven/Gradle Build/Run/Debug**, **Web & Full-Stack Studio** (Live Reload/Hotwire, Internal Chromium Browser, Prettier/TS diagnostics, Endpoint Studio, Unified Test Explorer), **Postman/Insomnia API Studio**, **27+ language & stack extensions**, **20+ functional & UI extensions**, **BYOK AI Chat + Antigravity (`agy acp`)**, **Notifications Center**, **Licensor HWID licensing**, and a built-in **Auto-Updater**.
+**Thoth IDE** combines full-featured Java and polyglot development tooling with a bold visual identity inspired by **Thoth** (Egyptian deity of wisdom, writing, and knowledge). Built on a 26-package modular Eclipse Theia & Electron monorepo, Thoth pairs **Obsidian & Gold themes, hardware-decoded video/particle canvases, and custom Crane/Ibis branding** with an industry-grade editor, **ConPTY** terminal, **Visual Git Studio**, **Java/Maven/Gradle & Single-File Build/Run/Debug**, **Theia Task/Test/Timeline/Type & Call Hierarchy**, **Web & Full-Stack Studio** (Live Reload/Hotwire, Internal Chromium Browser, Prettier/TS diagnostics, Endpoint Studio, Unified Test Explorer), **Postman/Insomnia API Studio**, **Database & SQL + Docker & Compose Studio**, **27+ language & stack extensions**, **20+ functional & UI extensions**, **BYOK AI Chat + Antigravity (`agy acp`) with inline split-view Diff & Review**, **Notifications Center**, **Licensor HWID licensing**, and a startup **Auto-Updater**.
 
 ---
 
@@ -23,21 +23,22 @@
 
 | Layer | Technologies | Purpose |
 | :--- | :--- | :--- |
-| 🖥️ **App Shell** | **Electron** (`@theia/electron`) + **WPF / NSIS** | Cross-platform native desktop container, animated Obsidian & Gold Windows installer & portable builds |
-| 🧩 **IDE Platform** | **Eclipse Theia 1.78** + **InversifyJS** + **Lumino** | Modular workbench, DI container, dockable/resizable panes, `node-pty` ConPTY terminal |
-| ✍️ **Editor & QoL** | **Monaco Editor** + **`@thoth/editor-qol`** | Search & replace, Quick Open, Command Palette, Zen mode, line transforms, Help modals |
+| 🖥️ **App Shell** | **Electron** (`@theia/electron`) + **NSIS** | Cross-platform native desktop container, animated Obsidian & Gold Windows installer & portable builds |
+| 🧩 **IDE Platform** | **Eclipse Theia 1.78** + **InversifyJS** + **Lumino** | Modular workbench, DI container, dockable/resizable panes, `node-pty` ConPTY terminal, Task/Test/Timeline/Hierarchy |
+| ✍️ **Editor & QoL** | **Monaco Editor** + **`@thoth/editor-qol`** | Search & replace, Quick Open, Command Palette, Zen mode, inline split-view diff & review, Help modals |
 | 🎨 **Visuals & FX** | **React 19** + **CSS/SVG** + **HTML5 Video / Canvas** | Obsidian/Gold/Lapis/Papyrus themes, low-RAM looping video/particle canvas, UI extensions |
-| ☕ **Java, Web & API** | **`@thoth/java-ide`** + **`@thoth/ext-ide-pro`** + **`@thoth/web-studio`** + **`@thoth/api-studio`** | Maven/Gradle/`javac`/JDWP, Dependency/Process/Sparkline/Constellation inspector, Live Reload, Internal Browser, Endpoint/Test & Postman/Insomnia API Studio |
+| ☕ **Java, Web & API** | **`@thoth/java-ide`** + **`@thoth/ext-ide-pro`** + **`@thoth/web-studio`** + **`@thoth/api-studio`** + **`@thoth/theia-integrations`** | Maven/Gradle/`javac`/single-file runner/JDWP, Dependency/Process/Sparkline/Constellation, Live Reload, Internal Browser, Endpoint/Test, API Studio |
+| 🐳 **Infra & Data** | **`@thoth/infra-studio`** | Database & SQL Studio, Docker & Compose Studio |
 | 🌿 **Version Control** | **`@thoth/git-studio`** | M/A/D/? staging, live diffs, SVG branch/commit tree, and GitHub Actions workflow runs |
 | 🌐 **Languages & Stacks** | **Monarch + Snippets** (`@thoth/lang-*`, `@thoth/lang-stacks`) | Java, JS/TS, C/C++, Py, Rust, Go, MD, Kotlin, Scala, Zig, SQL, YAML, Shell + Spring Boot, Jakarta, Quarkus, JSP/Thymeleaf, React, Next.js, Vue, Angular, Svelte, Express, NestJS, Prisma, GraphQL |
-| 🤖 **AI / LLM** | **Vercel AI SDK (`ai`)** + **`agy acp`** | BYOK streaming chat (Gemini, OpenAI, Claude, DeepSeek, OpenRouter, Ollama) & Antigravity ACP client |
-| 🔌 **Engines & Auth** | **`@thoth/extension-manager`** + **`@thoth/notifications`** + **Licensor** | Conflict Resolution, PATH Compiler Detection, Notification Center, AES-256-GCM Registry licensing, Auto-Updater |
+| 🤖 **AI / LLM** | **Vercel AI SDK (`ai`)** + **`@thoth/ai-core`** + **`agy acp`** | BYOK streaming chat (Gemini, OpenAI, Claude, DeepSeek, OpenRouter, Ollama), Antigravity ACP client, inline diff & review |
+| 🔌 **Engines & Auth** | **`@thoth/extension-manager`** + **`@thoth/notifications`** + **Licensor** | Conflict Resolution, PATH Compiler Detection, Notification Center, AES-256-GCM Registry licensing, Startup Auto-Updater |
 
 ---
 
 ## 🏛️ Modular Architecture
 
-Thoth is structured as a **24-package npm workspaces monorepo** (`packages/*`, `apps/electron-app`). A central **Thoth Extension Manager** orchestrates dynamic extension registration, **Conflict Resolution**, **OS PATH Compiler Detection**, **Notification Center** advisories, and **Licensor** entitlement gating (live, without reloads).
+Thoth is structured as a **26-package npm workspaces monorepo** (`packages/*`, `apps/electron-app`). A central **Thoth Extension Manager** orchestrates dynamic extension registration, **Conflict Resolution**, **OS PATH Compiler Detection**, **Notification Center** advisories, and **Licensor** entitlement gating (live, without reloads).
 
 ### System Component Diagram (UML)
 
@@ -52,13 +53,14 @@ flowchart TB
     subgraph Workbench["🏛️ Eclipse Theia Workbench (InversifyJS DI)"]
         Core["@theia/core, Monaco & Lumino"]
         Qol["@thoth/editor-qol & ConPTY Terminal"]
+        TheiaInt["@thoth/theia-integrations\n(Tasks, Tests, Timeline, Hierarchies)"]
         ExtMgr["🔌 @thoth/extension-manager\n(Registry, Conflict Engine, Compiler Engine, Licensor Gate)"]
     end
 
     subgraph PaidExts["🎨 UI, Studios & AI (Paid-Gated UI / Studios)"]
         UIExts["@thoth/theme-obsidian-gold & @thoth/ext-ui"]
-        Studios["@thoth/git-studio, @thoth/web-studio, @thoth/api-studio & @thoth/ext-ide-pro"]
-        AI["@thoth/ai-chat (Vercel AI SDK) & @thoth/ai-antigravity (agy acp)"]
+        Studios["@thoth/git-studio, @thoth/web-studio, @thoth/api-studio, @thoth/infra-studio & @thoth/ext-ide-pro"]
+        AI["@thoth/ai-core, @thoth/ai-chat (Vercel AI SDK) & @thoth/ai-antigravity (agy acp)"]
     end
 
     subgraph FreeExts["☕ Languages, Stacks & Core Tools (Always Unlocked)"]
@@ -69,12 +71,13 @@ flowchart TB
     subgraph Backend["⚙️ Node.js Backend & OS Services"]
         Registry["Windows Registry (HKCU\\Software\\ThothIDE)\nAES-256-GCM Secrets & License"]
         Licensor["Licensor Cloud API (HWID)"]
-        Toolchains["OS PATH Compilers & Git / gh"]
+        Toolchains["OS PATH Compilers, Docker, DBs & Git / gh"]
     end
 
     Main <--> Renderer
     Renderer --> Core
     Core --> Qol
+    Core --> TheiaInt
     Core <--> ExtMgr
     Main --> Updater
 
@@ -85,7 +88,7 @@ flowchart TB
     ExtMgr <-->|Scan PATH| Toolchains
     AI <-->|Encrypted API Keys| Registry
     JavaIDE <--> Toolchains
-    GitStudio <--> Toolchains
+    Studios <--> Toolchains
 ```
 
 ### Extension Manager Lifecycle (UML Sequence)
