@@ -2,6 +2,7 @@ import { inject, injectable } from '@theia/core/shared/inversify';
 import {
     CommandContribution,
     CommandRegistry,
+    CommandService,
     MenuContribution,
     MenuModelRegistry,
     MessageService
@@ -45,6 +46,9 @@ export class ThothWebStudioContribution
 
     @inject(MessageService)
     protected readonly messages: MessageService;
+
+    @inject(CommandService)
+    protected readonly commandService: CommandService;
 
     @inject(ProblemManager)
     protected readonly problemManager: ProblemManager;
@@ -119,7 +123,7 @@ export class ThothWebStudioContribution
             execute: () => void this.openTab('endpoints')
         });
         registry.registerCommand(ThothWebStudioCommands.OPEN_TESTS, {
-            execute: () => void this.openTab('tests')
+            execute: () => void this.commandService.executeCommand('testView:activate').catch(() => undefined)
         });
         registry.registerCommand(ThothWebStudioCommands.TOGGLE_LIVE_RELOAD, {
             execute: async () => {

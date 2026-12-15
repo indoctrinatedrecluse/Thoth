@@ -11,11 +11,10 @@ import {
     DiscoveredEndpoint,
     LiveReloadStatus,
     RestResponsePayload,
-    TestRunSummary,
     ThothWebStudioBackendService
 } from '../common/web-studio-protocol';
 
-export type WebStudioTab = 'browser' | 'hotwire' | 'endpoints' | 'tests';
+export type WebStudioTab = 'browser' | 'hotwire' | 'endpoints';
 type ViewportPreset = 'desktop' | 'tablet' | 'mobile';
 
 @injectable()
@@ -69,9 +68,6 @@ export class ThothWebStudioWidget extends ReactWidget {
     private restResponse: RestResponsePayload | undefined;
     private javaDtoInput = 'public record UserDto(Long id, String username, String email, boolean active) {}';
     private generatedTs = '';
-
-    private testSummary: TestRunSummary | undefined;
-    private runningTests = false;
 
     @postConstruct()
     protected init(): void {
@@ -175,19 +171,6 @@ export class ThothWebStudioWidget extends ReactWidget {
         this.update();
     }
 
-    private async runTests(): Promise<void> {
-        const ws = this.getWorkspacePath();
-        if (!ws) {
-            this.messages.warn('Open a workspace first to run tests.');
-            return;
-        }
-        this.runningTests = true;
-        this.update();
-        this.testSummary = await this.backend.runWorkspaceTests(ws);
-        this.runningTests = false;
-        this.update();
-    }
-
     private attachWebviewRef = (el: HTMLElement | null): void => {
         if (!el || this.webviewEl === el) {
             return;
@@ -243,9 +226,6 @@ export class ThothWebStudioWidget extends ReactWidget {
                     </button>
                     <button type="button" className={this.activeTab === 'endpoints' ? 'active' : ''} onClick={() => this.setTab('endpoints')}>
                         Endpoints &amp; DTO
-                    </button>
-                    <button type="button" className={this.activeTab === 'tests' ? 'active' : ''} onClick={() => this.setTab('tests')}>
-                        Test Explorer
                     </button>
                 </div>
 
@@ -406,40 +386,6 @@ export class ThothWebStudioWidget extends ReactWidget {
                                     </button>
                                     {this.generatedTs && <pre className="thoth-ws-pre">{this.generatedTs}</pre>}
                                 </div>
-                            </div>
-                        )
-                )}
-
-                {this.activeTab === 'tests' && (
-                    !this.isPaidAllowed('@thoth/ui-test-explorer')
-                        ? this.renderGatedCard('Unified Java & JS Test Explorer')
-                        : (
-                            <div className="thoth-ws-panel">
-                                <div className="thoth-ws-toolbar">
-                                    <button type="button" className="theia-button" disabled={this.runningTests} onClick={() => void this.runTests()}>
-                                        {this.runningTests ? 'Running Tests...' : 'Run All Workspace Tests'}
-                                    </button>
-                                </div>
-                                {this.testSummary && (
-                                    <div className="thoth-ws-card">
-                                        <p>
-                                            <strong>Runner:</strong> {this.testSummary.runner} |{' '}
-                                            <strong>Total:</strong> {this.testSummary.total} |{' '}
-                                            <span className="thoth-ws-pass">Passed: {this.testSummary.passed}</span> |{' '}
-                                            <span className="thoth-ws-fail">Failed: {this.testSummary.failed}</span> |{' '}
-                                            <span>Duration: {this.testSummary.durationMs}ms</span>
-                                        </p>
-                                        <ul className="thoth-ws-list">
-                                            {this.testSummary.cases.map((tc, i) => (
-                                                <li key={i}>
-                                                    <span className={`thoth-ws-badge ${tc.status}`}>{tc.status.toUpperCase()}</span>
-                                                    <span>{tc.suite} › {tc.name} ({tc.durationMs}ms)</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                        {this.testSummary.rawOutput && <pre className="thoth-ws-pre">{this.testSummary.rawOutput}</pre>}
-                                    </div>
-                                )}
                             </div>
                         )
                 )}

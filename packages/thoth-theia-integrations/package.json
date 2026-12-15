@@ -1,0 +1,31 @@
+{
+  "name": "@thoth/theia-integrations",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Full Eclipse Theia Task, Test, Timeline, TypeHierarchy, and CallHierarchy providers for Java & JS",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/common/theia-integrations-protocol.js",
+  "types": "lib/common/theia-integrations-protocol.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/callhierarchy": "1.78.0",
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/task": "1.78.0",
+    "@theia/test": "1.78.0",
+    "@theia/timeline": "1.78.0",
+    "@theia/typehierarchy": "1.78.0",
+    "@theia/workspace": "1.78.0",
+    "@thoth/web-studio": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-theia-integrations-frontend-module",
+      "backend": "lib/node/thoth-theia-integrations-backend-module"
+    }
+  ]
+}
