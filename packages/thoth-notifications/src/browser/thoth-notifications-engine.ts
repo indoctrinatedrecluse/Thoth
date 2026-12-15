@@ -137,7 +137,11 @@ export class ThothNotificationsEngine {
         if (!item.actionCommandId) {
             return;
         }
-        await this.commandService.executeCommand(item.actionCommandId);
+        try {
+            await this.commandService.executeCommand(item.actionCommandId);
+        } catch {
+            void this.messages.warn(`Action "${item.actionLabel ?? item.actionCommandId}" is currently unavailable.`);
+        }
     }
 
     private scheduleReevaluate(): void {

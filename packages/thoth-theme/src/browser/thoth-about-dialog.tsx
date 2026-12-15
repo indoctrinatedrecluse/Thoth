@@ -5,6 +5,7 @@ import { AboutDialog, AboutDialogProps } from '@theia/core/lib/browser/about-dia
 const THOTH_LICENSE_SUMMARY = `PROPRIETARY LICENSE — THOTH IDE
 Copyright (c) 2026 Abhishek Mitra (indoctrinatedrecluse). All Rights Reserved.
 
+Thoth IDE and the Licensor licensing & entitlement system are exclusive proprietary property of Abhishek Mitra.
 Without prior written permission from abmitra1999@gmail.com, you may NOT
 modify, redistribute, sublicense, or sell this software in source or binary form.`;
 
@@ -30,7 +31,7 @@ export class ThothAboutDialog extends AboutDialog {
                     </div>
                 </div>
                 <div className="thoth-about-details">
-                    <p><strong>Version:</strong> {this.applicationInfo?.version ?? '0.1.0'}</p>
+                    <p><strong>Version:</strong> {this.applicationInfo?.version ?? '0.2.1'}</p>
                     <p><strong>Author:</strong> Abhishek Mitra (indoctrinatedrecluse)</p>
                     <p>
                         <strong>GitHub:</strong>{' '}

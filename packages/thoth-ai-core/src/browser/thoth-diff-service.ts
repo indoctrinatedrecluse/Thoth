@@ -58,8 +58,18 @@ export class ThothDiffService {
             : this.snapshots.registerSnapshot(`${ev.id}-after/${fileName}`, ev.detail ?? '');
 
         const diffUri = DiffUris.encode(leftUri, rightUri, `${fileName} (Thoth Diff)`);
-        const opener = await this.openerService.getOpener(diffUri);
-        await opener.open(diffUri);
+        try {
+            const opener = await this.openerService.getOpener(diffUri);
+            await opener.open(diffUri);
+        } catch {
+            const fallbackRight = this.snapshots.registerSnapshot(
+                `${ev.id}-after-fallback/${fileName}`,
+                ev.afterContent ?? ev.detail ?? ''
+            );
+            const fallbackDiff = DiffUris.encode(leftUri, fallbackRight, `${fileName} (Snapshot Diff)`);
+            const opener = await this.openerService.getOpener(fallbackDiff);
+            await opener.open(fallbackDiff);
+        }
     }
 
     async openMultiDiffReview(writeEvents: ChatToolEvent[]): Promise<void> {

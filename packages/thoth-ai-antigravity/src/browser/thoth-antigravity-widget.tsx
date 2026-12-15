@@ -133,7 +133,11 @@ export class ThothAntigravityWidget extends ReactWidget {
         const targetUri = URI.fromFilePath(filePath).toString();
         const openWidget = this.editorManager.all.find(w => w.editor.uri.toString() === targetUri);
         if (openWidget) {
-            await openWidget.saveable.save();
+            try {
+                await openWidget.saveable.save();
+            } catch {
+                // Non-fatal if file is read-only or dirty-locked
+            }
         }
     }
 
