@@ -5,6 +5,12 @@ All notable changes to **Thoth IDE** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1] - 2026-12-15
+
+### Fixed
+- **Proprietary License Display (`@thoth/extension-manager`, `LICENSE`):** Bundled `THOTH-LICENSE` inside `resources/app/` and updated `getLicenseText()` so the License & About modals always show Abhishek Mitra (`indoctrinatedrecluse`) @ 2026 proprietary terms (including Licensor) instead of Electron's MIT `LICENSE`.
+- **Problems Panel Toggle (`@thoth/ext-ui`):** Fixed `problems:toggle` → `problemsView:toggle` on the bottom status bar **Problems** toggle button.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

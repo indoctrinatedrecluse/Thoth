@@ -67,7 +67,7 @@ export class ScalesStatusBarExtension implements ThothExtensionContribution {
             tooltip: 'Toggle Problems View',
             alignment: StatusBarAlignment.LEFT,
             priority: 95,
-            command: 'problems:toggle'
+            command: 'problemsView:toggle'
         });
     }
 }

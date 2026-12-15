@@ -42,18 +42,26 @@ export class ThothLicenseBackendServiceImpl implements ThothLicenseBackendServic
     }
 
     async getLicenseText(): Promise<string> {
+        const appRoot = process.env.THEIA_APP_PROJECT_PATH ?? '';
         const candidates = [
+            appRoot ? path.join(appRoot, 'THOTH-LICENSE') : '',
+            path.resolve(process.cwd(), 'resources', 'app', 'THOTH-LICENSE'),
+            path.resolve(process.cwd(), 'THOTH-LICENSE'),
             path.resolve(process.cwd(), 'LICENSE'),
             path.resolve(process.cwd(), '..', '..', 'LICENSE')
-        ];
+        ].filter(Boolean);
         for (const p of candidates) {
             if (fs.existsSync(p)) {
-                return fs.readFileSync(p, 'utf8');
+                const text = fs.readFileSync(p, 'utf8');
+                if (!text.includes('Electron contributors')) {
+                    return text;
+                }
             }
         }
         return [
             'PROPRIETARY LICENSE — THOTH IDE',
             'Copyright (c) 2026 Abhishek Mitra (indoctrinatedrecluse). All Rights Reserved.',
+            'This software, the Licensor licensing & entitlement system, and associated documentation files are the exclusive proprietary property of Abhishek Mitra (indoctrinatedrecluse).',
             'Written permission from abmitra1999@gmail.com is required to modify, redistribute, or sell this product.'
         ].join('\n');
     }

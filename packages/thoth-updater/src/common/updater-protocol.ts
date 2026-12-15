@@ -1,7 +1,7 @@
 export const UPDATER_SERVICE_PATH = '/services/thoth-updater';
 export const ThothUpdaterBackendService = Symbol('ThothUpdaterBackendService');
 
-export const CURRENT_APP_VERSION = '0.2.0';
+export const CURRENT_APP_VERSION = '0.2.1';
 
 export interface UpdateCheckResult {
     readonly updateAvailable: boolean;

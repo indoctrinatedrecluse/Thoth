@@ -16,15 +16,15 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("Thoth IDE Setup")]
 [assembly: AssemblyProduct("Thoth IDE")]
 [assembly: AssemblyCompany("Abhishek Mitra (indoctrinatedrecluse)")]
-[assembly: AssemblyVersion("0.2.0.0")]
-[assembly: AssemblyFileVersion("0.2.0.0")]
+[assembly: AssemblyVersion("0.2.1.0")]
+[assembly: AssemblyFileVersion("0.2.1.0")]
 
 namespace ThothSetup
 {
     public class SetupApp : Application
     {
         private const string ProductName = "Thoth IDE";
-        private const string ProductVersion = "0.2.0";
+        private const string ProductVersion = "0.2.1";
         private const string Publisher = "Abhishek Mitra (indoctrinatedrecluse)";
         private const string Website = "https://github.com/indoctrinatedrecluse/Thoth";
         private const string UninstallRegKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\ThothIDE";

@@ -2,7 +2,7 @@
 ; Copyright (c) 2026 Abhishek Mitra (indoctrinatedrecluse). All Rights Reserved.
 
 !define PRODUCT_NAME "Thoth IDE"
-!define PRODUCT_VERSION "0.2.0"
+!define PRODUCT_VERSION "0.2.1"
 !define PRODUCT_PUBLISHER "Abhishek Mitra (indoctrinatedrecluse)"
 
 Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
@@ -13,7 +13,7 @@ SetCompressor /SOLID lzma
 
 Icon "..\apps\electron-app\resources\icons\thoth-icon.ico"
 
-VIProductVersion "0.2.0.0"
+VIProductVersion "0.2.1.0"
 VIAddVersionKey "ProductName" "${PRODUCT_NAME}"
 VIAddVersionKey "CompanyName" "${PRODUCT_PUBLISHER}"
 VIAddVersionKey "FileDescription" "${PRODUCT_NAME} Setup"
