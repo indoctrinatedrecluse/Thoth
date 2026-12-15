@@ -6,8 +6,16 @@ import {
     MenuModelRegistry,
     MessageService
 } from '@theia/core/lib/common';
-import { AbstractViewContribution, CommonMenus } from '@theia/core/lib/browser';
-import { EditorManager } from '@theia/editor/lib/browser';
+import { URI } from '@theia/core/lib/common/uri';
+import { Diagnostic, DiagnosticSeverity } from '@theia/core/shared/vscode-languageserver-protocol';
+import {
+    AbstractViewContribution,
+    CommonMenus,
+    FrontendApplicationContribution
+} from '@theia/core/lib/browser';
+import { EditorManager, EditorWidget } from '@theia/editor/lib/browser';
+import { ProblemManager } from '@theia/markers/lib/browser/problem/problem-manager';
+import { OutputChannelManager } from '@theia/output/lib/browser/output-channel';
 import { WorkspaceService } from '@theia/workspace/lib/browser';
 import { ThothWebStudioBackendService } from '../common/web-studio-protocol';
 import { ThothWebStudioWidget, WebStudioTab } from './thoth-web-studio-widget';
@@ -24,7 +32,7 @@ export namespace ThothWebStudioCommands {
 @injectable()
 export class ThothWebStudioContribution
     extends AbstractViewContribution<ThothWebStudioWidget>
-    implements CommandContribution, MenuContribution {
+    implements FrontendApplicationContribution, CommandContribution, MenuContribution {
 
     @inject(ThothWebStudioBackendService)
     protected readonly backend: ThothWebStudioBackendService;
@@ -38,12 +46,63 @@ export class ThothWebStudioContribution
     @inject(MessageService)
     protected readonly messages: MessageService;
 
+    @inject(ProblemManager)
+    protected readonly problemManager: ProblemManager;
+
+    @inject(OutputChannelManager)
+    protected readonly outputChannels: OutputChannelManager;
+
+    private readonly diagTimers = new Map<string, number>();
+
     constructor() {
         super({
             widgetId: ThothWebStudioWidget.ID,
             widgetName: ThothWebStudioWidget.LABEL,
             defaultWidgetOptions: { area: 'main' }
         });
+    }
+
+    onStart(): void {
+        this.editorManager.onCreated(widget => {
+            this.attachDiagnosticsWatcher(widget);
+        });
+        for (const existing of this.editorManager.all) {
+            this.attachDiagnosticsWatcher(existing);
+        }
+    }
+
+    private attachDiagnosticsWatcher(widget: EditorWidget): void {
+        const uriStr = widget.editor.uri.toString();
+        if (!/\.(ts|tsx|js|jsx|mjs)$/i.test(uriStr)) {
+            return;
+        }
+        const schedule = () => {
+            const prev = this.diagTimers.get(uriStr);
+            if (prev !== undefined) {
+                window.clearTimeout(prev);
+            }
+            this.diagTimers.set(uriStr, window.setTimeout(() => {
+                void this.publishDiagnostics(uriStr, widget.editor.document.getText());
+            }, 500));
+        };
+        schedule();
+        widget.editor.onDocumentContentChanged(() => schedule());
+    }
+
+    private async publishDiagnostics(uriStr: string, content: string): Promise<Diagnostic[]> {
+        const raw = await this.backend.checkTypeScriptDiagnostics(uriStr, content);
+        const mapped: Diagnostic[] = raw.map(d => ({
+            range: {
+                start: { line: Math.max(0, d.line - 1), character: Math.max(0, d.column - 1) },
+                end: { line: Math.max(0, d.line - 1), character: Math.max(0, d.column) }
+            },
+            severity: d.severity === 'error' ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning,
+            code: d.code,
+            source: 'thoth-ts',
+            message: d.message
+        }));
+        this.problemManager.setMarkers(new URI(uriStr), 'thoth-ts', mapped);
+        return mapped;
     }
 
     private async openTab(tab: WebStudioTab): Promise<void> {
@@ -73,6 +132,10 @@ export class ThothWebStudioContribution
                 const next = current.running
                     ? await this.backend.stopLiveReload()
                     : await this.backend.startLiveReload(ws);
+                const ch = this.outputChannels.getChannel('Thoth Live Reload');
+                ch.appendLine(next.running
+                    ? `[${new Date().toLocaleTimeString()}] Live Reload started on port ${next.port} (${next.projectKind})`
+                    : `[${new Date().toLocaleTimeString()}] Live Reload stopped`);
                 this.messages.info(next.running ? `Live Reload active on port ${next.port} (${next.projectKind}).` : 'Live Reload stopped.');
                 await this.openTab('hotwire');
             }
@@ -115,11 +178,13 @@ export class ThothWebStudioContribution
                     return;
                 }
                 const doc = active.editor.document;
-                const diags = await this.backend.checkTypeScriptDiagnostics(doc.uri, doc.getText());
+                const diags = await this.publishDiagnostics(doc.uri, doc.getText());
+                const ch = this.outputChannels.getChannel('Thoth TypeScript');
+                ch.appendLine(`[${new Date().toLocaleTimeString()}] Checked ${doc.uri}: ${diags.length} diagnostic(s).`);
                 if (diags.length === 0) {
-                    this.messages.info('TypeScript diagnostics: 0 issues.');
+                    this.messages.info('TypeScript diagnostics: 0 issues (Problems panel updated).');
                 } else {
-                    this.messages.warn(`Found ${diags.length} diagnostic(s). First: L${diags[0].line}:${diags[0].column} ${diags[0].message}`);
+                    this.messages.warn(`Found ${diags.length} diagnostic(s) in Problems panel.`);
                 }
             }
         });

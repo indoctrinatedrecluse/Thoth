@@ -1,9 +1,10 @@
 import { ContainerModule } from '@theia/core/shared/inversify';
+import { CommandContribution, MenuContribution } from '@theia/core/lib/common';
 import {
-    CommandContribution,
-    MenuContribution
-} from '@theia/core/lib/common';
-import { WebSocketConnectionProvider, WidgetFactory } from '@theia/core/lib/browser';
+    FrontendApplicationContribution,
+    WebSocketConnectionProvider,
+    WidgetFactory
+} from '@theia/core/lib/browser';
 import { ThothExtensionContribution } from '@thoth/extension-manager/lib/common/extension-types';
 import {
     ThothWebStudioBackendService,
@@ -33,6 +34,7 @@ export default new ContainerModule(bind => {
     })).inSingletonScope();
 
     bind(ThothWebStudioContribution).toSelf().inSingletonScope();
+    bind(FrontendApplicationContribution).toService(ThothWebStudioContribution);
     bind(CommandContribution).toService(ThothWebStudioContribution);
     bind(MenuContribution).toService(ThothWebStudioContribution);
 

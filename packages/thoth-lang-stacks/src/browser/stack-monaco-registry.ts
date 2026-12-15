@@ -98,4 +98,53 @@ export function registerStackLanguagesAndSnippets(): void {
             }
         });
     }
+
+    // Register Outline & Breadcrumbs DocumentSymbolProviders
+    for (const langId of ['java', 'vue', 'svelte', 'prisma', 'graphql']) {
+        monaco.languages.registerDocumentSymbolProvider(langId, {
+            provideDocumentSymbols: model => extractDocumentSymbols(langId, model.getLinesContent())
+        });
+    }
+}
+
+function extractDocumentSymbols(langId: string, lines: string[]): monaco.languages.DocumentSymbol[] {
+    const symbols: monaco.languages.DocumentSymbol[] = [];
+    const patterns: Array<{ regex: RegExp; kind: monaco.languages.SymbolKind; detail: string }> =
+        langId === 'java'
+            ? [
+                { regex: /\b(?:class|interface|record|enum)\s+([A-Za-z_][A-Za-z0-9_]*)/, kind: monaco.languages.SymbolKind.Class, detail: 'Java Type' },
+                { regex: /(?:public|private|protected)\s+(?:static\s+)?[A-Za-z0-9_<>\[\]]+\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/, kind: monaco.languages.SymbolKind.Method, detail: 'Method' }
+            ]
+            : langId === 'prisma'
+                ? [
+                    { regex: /^\s*(?:model|enum|datasource|generator)\s+([A-Za-z_][A-Za-z0-9_]*)/, kind: monaco.languages.SymbolKind.Struct, detail: 'Prisma Block' }
+                ]
+                : langId === 'graphql'
+                    ? [
+                        { regex: /^\s*(?:type|input|interface|enum|union|scalar)\s+([A-Za-z_][A-Za-z0-9_]*)/, kind: monaco.languages.SymbolKind.Interface, detail: 'GraphQL Type' }
+                    ]
+                    : [
+                        { regex: /<(template|script|style)\b/, kind: monaco.languages.SymbolKind.Module, detail: 'SFC Section' },
+                        { regex: /\b(?:function|const|let)\s+([A-Za-z_$][A-Za-z0-9_$]*)/, kind: monaco.languages.SymbolKind.Function, detail: 'Symbol' }
+                    ];
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        for (const p of patterns) {
+            const m = line.match(p.regex);
+            if (m && m[1]) {
+                const range = new monaco.Range(i + 1, 1, i + 1, Math.max(2, line.length + 1));
+                symbols.push({
+                    name: m[1],
+                    detail: p.detail,
+                    kind: p.kind,
+                    tags: [],
+                    range,
+                    selectionRange: range
+                });
+                break;
+            }
+        }
+    }
+    return symbols;
 }
