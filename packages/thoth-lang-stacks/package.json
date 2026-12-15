@@ -1,0 +1,27 @@
+{
+  "name": "@thoth/lang-stacks",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Java & JS Frontend/Backend Stack Language Support, Monarch Grammars, Snippets, and Engine Integration",
+  "author": "Abhishek Mitra (indoctrinatedrecluse)",
+  "main": "lib/browser/thoth-lang-stacks-frontend-module.js",
+  "types": "lib/browser/thoth-lang-stacks-frontend-module.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "node --test test/stacks.test.mjs",
+    "clean": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@theia/core": "1.78.0",
+    "@theia/editor": "1.78.0",
+    "@theia/monaco-editor-core": "1.144.1",
+    "@thoth/extension-manager": "0.1.0",
+    "@thoth/notifications": "0.1.0"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/thoth-lang-stacks-frontend-module"
+    }
+  ]
+}

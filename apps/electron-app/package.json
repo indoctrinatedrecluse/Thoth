@@ -48,6 +48,7 @@
     "@thoth/lang-markdown": "0.1.0",
     "@thoth/lang-python": "0.1.0",
     "@thoth/lang-rust": "0.1.0",
+    "@thoth/lang-stacks": "0.1.0",
     "@thoth/notifications": "0.1.0",
     "@thoth/theme-obsidian-gold": "0.1.0",
     "@thoth/updater": "0.1.0",

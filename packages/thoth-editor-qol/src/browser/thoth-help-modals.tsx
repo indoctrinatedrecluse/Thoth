@@ -109,6 +109,18 @@ const THOTH_DOCS: DocTopic[] = [
         ]
     },
     {
+        id: 'lang-stacks',
+        title: 'Java & JS Frontend/Backend Stack Support',
+        category: 'Languages',
+        summary: '14 built-in stack extensions with Monarch grammars, snippets, compiler probes, and conflict rules.',
+        details: [
+            'Quick Stack Snippet Picker: Ctrl+Alt+S (or Command Palette: Thoth: Insert Java / JS Stack Snippet...)',
+            'Java Stacks: Spring Boot, Jakarta EE / JAX-RS, Quarkus / Micronaut, JSP / Thymeleaf, Maven POM & Gradle DSL.',
+            'JS/TS Stacks: React, Next.js App Router, Vue 3 (.vue), Angular, Svelte 5 (.svelte), Tailwind CSS, Express / Fastify, NestJS, Prisma (.prisma), and GraphQL (.graphql/.gql).',
+            'Audit Engines: Thoth: Refresh Stack Compilers & Conflict Engines (updates PATH toolchains & Notification Center).'
+        ]
+    },
+    {
         id: 'git-studio',
         title: 'Visual Git Studio',
         category: 'Version Control',
