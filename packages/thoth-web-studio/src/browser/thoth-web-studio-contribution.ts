@@ -123,7 +123,12 @@ export class ThothWebStudioContribution
             execute: () => void this.openTab('endpoints')
         });
         registry.registerCommand(ThothWebStudioCommands.OPEN_TESTS, {
-            execute: () => void this.commandService.executeCommand('testView:activate').catch(() => undefined)
+            execute: async () => {
+                const activated = await this.shell.activateWidget('test-view-container');
+                if (!activated) {
+                    await this.commandService.executeCommand('testing.showTestOutput').catch(() => undefined);
+                }
+            }
         });
         registry.registerCommand(ThothWebStudioCommands.TOGGLE_LIVE_RELOAD, {
             execute: async () => {

@@ -167,7 +167,7 @@ export class ThothCanvasWidget extends ReactWidget {
                         <button
                             type="button"
                             className="theia-button secondary"
-                            onClick={() => void this.commandService.executeCommand('fileNavigator:activate').catch(() => undefined)}
+                            onClick={() => void this.commandService.executeCommand('workbench.files.action.focusFilesExplorer').catch(() => undefined)}
                         >
                             Show Explorer
                         </button>

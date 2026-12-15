@@ -53,7 +53,7 @@ export class ThothCanvasContribution
         this.workspaceService.onWorkspaceChanged(roots => {
             if (roots.length > 0) {
                 this.shell.expandPanel('left');
-                void this.commandService.executeCommand('fileNavigator:activate').catch(() => undefined);
+                void this.commandService.executeCommand('workbench.files.action.focusFilesExplorer').catch(() => undefined);
             }
         });
     }
